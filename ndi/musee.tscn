@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b1bpwnwrteb17"]
+
+[node name="Node3D" type="Node3D" unique_id=287631613]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1962329496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(20, 0.5, 20)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=297987414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -9.75)
+use_collision = true
+size = Vector3(20, 4, 0.5)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1545003295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 9.75)
+use_collision = true
+size = Vector3(20, 4, 0.5)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1770229773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 2, 0)
+use_collision = true
+size = Vector3(0.5, 4, 20)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1093847521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.75, 2, 0)
+use_collision = true
+size = Vector3(0.5, 4, 20)
