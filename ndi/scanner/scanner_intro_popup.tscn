@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scanner/scanner_intro_popup.gd" id="1_intro"]
+
+[node name="ScannerIntroPopup" type="AcceptDialog"]
+title = "ChronoScan-46"
+size = Vector2i(480, 300)
+visible = false
+min_size = Vector2i(460, 260)
+ok_button_text = "Commencer"
+dialog_text = "ChronoScan-46 — Boîtier scanner portable connecté
+
+Emplacement : porté lors de la visite du musée des innovations techniques (2006–2046).
+
+Rôle : détecter la proximité des vitrines et œuvres, analyser leur signature technologique et protéger le matériel sensible contre la surchauffe et les interférences.
+
+Mesures en direct (simulées en attendant les œuvres) :
+• Distance (m) — scan < 1,5 m | critique < 0,4 m
+• Température (°C) — critique ≥ 65 °C
+• Rayonnement EM (µT) — critique ≥ 80 µT
+
+Utilisation : cliquez sur l'indicateur en haut à droite (ou appuyez sur T) pour afficher les graphiques en temps réel et simuler un dépassement de seuil."
+dialog_autowrap = true
+script = ExtResource("1_intro")

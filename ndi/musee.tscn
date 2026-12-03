@@ -34,6 +34,8 @@
 
 [ext_resource type="Script" path="res://casino.gd" id="19_casino"]
 
+[ext_resource type="PackedScene" path="res://scanner/chrono_scan_hud.tscn" id="20_chronoscan"]
+
 [sub_resource type="BoxMesh" id="CBox_3500_40_20"]
 size = Vector3(3.5, 0.04, 0.02)
 
@@ -1326,3 +1328,5 @@ surface_material_override/0 = SubResource("MatNeonRose")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.72, 4.2, 3.325)
 mesh = SubResource("CBox_20_40_2750")
 surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="ChronoScanHUD" parent="." instance=ExtResource("20_chronoscan")]

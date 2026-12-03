@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scanner/chrono_scan_hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scanner/chrono_scan_sensor.gd" id="2_sensor"]
+[ext_resource type="Script" path="res://scanner/metric_graph.gd" id="3_graph"]
+[ext_resource type="PackedScene" path="res://scanner/scanner_intro_popup.tscn" id="4_popup"]
+
+[node name="ChronoScanHUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="ChronoScanSensor" type="Node" parent="."]
+script = ExtResource("2_sensor")
+
+[node name="ScannerIntroPopup" parent="." instance=ExtResource("4_popup")]
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopRightAnchor" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -376.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 16.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ToggleButton" type="Button" parent="Root/TopRightAnchor"]
+custom_minimum_size = Vector2(220, 34)
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+text = "2.0 m | 24.0 °C | 2.0 µT  ▾"
+
+[node name="GraphPanel" type="PanelContainer" parent="Root/TopRightAnchor"]
+visible = false
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Margin" type="MarginContainer" parent="Root/TopRightAnchor/GraphPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="Content" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "ChronoScan-46"
+
+[node name="StateBadge" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "VEILLE"
+horizontal_alignment = 2
+
+[node name="HelpButton" type="Button" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/Header"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "À propos de ChronoScan-46"
+theme_override_font_sizes/font_size = 12
+text = "?"
+
+[node name="DistanceSection" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="DistanceHeader" type="HBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection"]
+layout_mode = 2
+
+[node name="DistanceTitle" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection/DistanceHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Distance"
+
+[node name="DistanceValue" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection/DistanceHeader"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "2.00 m"
+horizontal_alignment = 2
+
+[node name="DistanceBar" type="ProgressBar" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+max_value = 3.0
+step = 0.01
+value = 2.0
+show_percentage = false
+
+[node name="DistanceHint" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "(scan < 1.5 m | critique < 0.4 m)"
+
+[node name="TempSection" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="TempHeader" type="HBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/TempSection"]
+layout_mode = 2
+
+[node name="TempTitle" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/TempSection/TempHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Température"
+
+[node name="TempValue" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/TempSection/TempHeader"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "24.0 °C"
+horizontal_alignment = 2
+
+[node name="TemperatureGraph" type="Control" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/TempSection"]
+custom_minimum_size = Vector2(336, 95)
+layout_mode = 2
+script = ExtResource("3_graph")
+min_value = 15.0
+max_value = 80.0
+critical_value = 65.0
+unit = "°C"
+ref_values = PackedFloat32Array(20, 40)
+
+[node name="RadSection" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="RadHeader" type="HBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/RadSection"]
+layout_mode = 2
+
+[node name="RadTitle" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/RadSection/RadHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Rayonnement EM"
+
+[node name="RadValue" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/RadSection/RadHeader"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "2.0 µT"
+horizontal_alignment = 2
+
+[node name="RadiationGraph" type="Control" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/RadSection"]
+custom_minimum_size = Vector2(336, 95)
+layout_mode = 2
+script = ExtResource("3_graph")
+min_value = 0.0
+max_value = 100.0
+critical_value = 80.0
+unit = "µT"
+ref_values = PackedFloat32Array(20, 50)
+
+[node name="AlertLabel" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Seuil critique dépassé — Activation automatique du refroidissement et du blindage EM"
+autowrap_mode = 3
+
+[node name="LogsTitle" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Journal d'événements"
+
+[node name="LogsLabel" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = ""
+autowrap_mode = 3
+
+[node name="SimulateExceedanceButton" type="Button" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+text = "Simuler un dépassement"
