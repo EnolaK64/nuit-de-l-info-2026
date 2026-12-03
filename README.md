@@ -44,4 +44,4 @@ Le joueur contrôle un personnage en 3D (vue à la troisième ou première perso
 ### Lancer le projet en local (Éditeur)
 1. **Cloner le dépôt :**
    ```bash
-   git clone [https://github.com/votre-utilisateur/musee-3d-labyrinthe.git](https://github.com/votre-utilisateur/musee-3d-labyrinthe.git)
+   git clone https://github.com/EnolaK64/nuit-de-l-info-2026
