@@ -40,6 +40,10 @@
 
 [ext_resource type="Script" path="res://tunnel.gd" id="22_tunnel"]
 
+[ext_resource type="PackedScene" path="res://scanner/chrono_scan_hud.tscn" id="20_chronoscan"]
+
+[ext_resource type="PackedScene" path="res://scanner/chronoscan_toolgun.glb" id="21_toolgun"]
+
 [sub_resource type="Shader" id="ShaderEspace"]
 code = "shader_type spatial;
 render_mode unshaded, cull_disabled;
@@ -848,6 +852,9 @@ shape = SubResource("CapsuleShape3D_gbaiy")
 
 [node name="Camera3D" type="Camera3D" parent="Joueur" unique_id=706204079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="ChronoScanToolgun" parent="Joueur/Camera3D" instance=ExtResource("21_toolgun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.22, -0.45)
 
 [node name="Tableaux" type="Node3D" parent="." unique_id=454226307]
 
@@ -1794,3 +1801,5 @@ surface_material_override/0 = SubResource("MatNeonRose")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09)
 mesh = SubResource("SSph_50")
 surface_material_override/0 = SubResource("MatLaiton")
+
+[node name="ChronoScanHUD" parent="." instance=ExtResource("20_chronoscan")]
