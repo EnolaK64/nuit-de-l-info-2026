@@ -72,9 +72,9 @@
       "id": "la_roue",
       "nom": "La roue",
       "categorie": "mecanique",
-      "periode": "Antiquité — XXIe siècle",
+      "periode": "Réinventée en 2046",
       "statut": "Oubliée dans l'usage courant",
-      "description": "Objet circulaire qui permet de « rouler » sur le sol et de déplacer des objets lourds. Bizarrement, la population actuelle connaît l'expression « Ne pas réinventer la roue » sans même savoir ce qu'est une roue."
+      "description": "On a réinventé la roue ! Objet circulaire qui permet de « rouler » sur le sol et de déplacer des objets lourds. Bizarrement, la population actuelle connaît l'expression « Ne pas réinventer la roue » sans même savoir ce qu'est une roue."
     },
     {
       "id": "le_wifi",
@@ -107,6 +107,230 @@
       "periode": "2006–2046",
       "statut": "Archive inaugurale",
       "description": "Plaque inaugurale portant la mention « Musée : Nous ne savons pas à quoi cela ressemble ». Elle rappelle l'ambition de cette institution dédiée à quarante ans d'innovations techniques devenues si lointaines que les conservateurs peinent parfois à en reconstituer l'apparence exacte."
+    },
+    {
+      "id": "chat_tartine",
+      "nom": "Le chat-tartine",
+      "categorie": "mecanique",
+      "periode": "2027",
+      "description": "Un chat retombe toujours sur ses pattes, une tartine toujours côté beurre. Attachés ensemble, ils ne peuvent plus toucher le sol et tournent sans fin : la première machine à mouvement perpétuel de l'histoire.",
+      "statut": "En rotation depuis 2027"
+    },
+    {
+      "id": "salle_du_temps",
+      "nom": "La salle du temps",
+      "categorie": "physique",
+      "periode": "2029",
+      "description": "En manipulant des trous noirs, cette salle fait s'écouler le temps plus vite à l'intérieur qu'à l'extérieur. Une année de recherche y passe en quelques jours, ce qui a accéléré les découvertes des années suivantes.",
+      "statut": "En service"
+    },
+    {
+      "id": "trou_blanc",
+      "nom": "La découverte des trous blancs",
+      "categorie": "physique",
+      "periode": "2031",
+      "description": "Pour chaque trou noir qui aspire la matière, il existe un trou blanc qui la recrache, quelque part ailleurs dans l'espace et le temps.",
+      "statut": "Théorie confirmée"
+    },
+    {
+      "id": "portail_interspatial",
+      "nom": "Le portail interspatial",
+      "categorie": "transport",
+      "periode": "2040",
+      "description": "En reliant un trou noir à son trou blanc, ce portail permet de voyager à travers l'espace et le temps : on entre d'un côté, on ressort de l'autre.",
+      "statut": "Prototype exposé"
+    },
+    {
+      "id": "puce_intracranienne",
+      "nom": "La puce intracrânienne",
+      "categorie": "neurotechnologie",
+      "periode": "2033",
+      "description": "Une puce de la taille d'un grain de riz, posée à la surface du cerveau. Elle permet d'écrire, de jouer ou d'allumer la lumière par la pensée, et rend la parole aux personnes paralysées.",
+      "statut": "Implantée chez deux millions de patients"
+    },
+    {
+      "id": "implant_oeil",
+      "nom": "L'implant oculaire",
+      "categorie": "neurotechnologie",
+      "periode": "2035",
+      "description": "Une lentille électronique greffée dans l'œil : vision de nuit, zoom x10, panneaux traduits et itinéraire affichés directement dans le champ de vision. Elle rend aussi la vue à certains aveugles.",
+      "statut": "En vente libre"
+    },
+    {
+      "id": "ascenseur_spatial",
+      "nom": "L'ascenseur spatial",
+      "categorie": "espace",
+      "periode": "2038",
+      "description": "Un câble en nanotubes de carbone de 36 000 km relie l'équateur à une station en orbite. Une cabine y monte en une semaine, pour cent fois moins cher qu'une fusée.",
+      "statut": "En service"
+    },
+    {
+      "id": "sphere_dyson",
+      "nom": "La sphère de Dyson",
+      "categorie": "espace",
+      "periode": "2045",
+      "description": "Des milliards de panneaux solaires en orbite autour du Soleil captent une partie de son énergie et la renvoient vers la Terre. Les pénuries d'énergie appartiennent au passé.",
+      "statut": "Construite à 3 %"
+    },
+    {
+      "id": "singularite_ia",
+      "nom": "La singularité de l'IA",
+      "categorie": "intelligence_artificielle",
+      "periode": "2030",
+      "description": "Grâce à la salle du temps, une IA a pu s'entraîner l'équivalent de mille ans en quelques semaines. En 2030, elle dépasse l'intelligence humaine dans tous les domaines : c'est la singularité.",
+      "statut": "Sous surveillance"
+    },
+    {
+      "id": "traducteur_universel",
+      "nom": "Le traducteur universel",
+      "categorie": "intelligence_artificielle",
+      "periode": "2032",
+      "description": "Une oreillette qui traduit en temps réel toutes les langues humaines... et aussi les miaulements, les aboiements et le chant des oiseaux.",
+      "statut": "Les chats refusent toujours de répondre"
+    },
+    {
+      "id": "voyage_interstellaire",
+      "nom": "Le voyage interstellaire",
+      "categorie": "espace",
+      "periode": "2042",
+      "description": "Premier vaisseau habité à quitter le système solaire. Propulsé grâce aux trous blancs artificiels, il atteint Proxima du Centaure en quatre ans au lieu de plusieurs millénaires.",
+      "statut": "En route"
+    },
+    {
+      "id": "vie_extraterrestre",
+      "nom": "La découverte de la vie extraterrestre",
+      "categorie": "espace",
+      "periode": "2044",
+      "description": "Une sonde découvre de petits êtres vivants sur une planète de Proxima du Centaure. Pour la première fois, l'humanité sait qu'elle n'est pas seule dans l'univers.",
+      "statut": "Contact établi"
+    },
+    {
+      "id": "meteo",
+      "nom": "La télécommande météo",
+      "categorie": "climat",
+      "periode": "2036",
+      "description": "Des drones ensemencent les nuages pour faire pleuvoir ou briller le soleil à la demande. Utilisée contre les sécheresses... et parfois pour les mariages.",
+      "statut": "Encadrée par l'ONU"
+    },
+    {
+      "id": "antigravite",
+      "nom": "Le système antigravitation portatif",
+      "categorie": "transport",
+      "periode": "2041",
+      "description": "Un sac à dos qui annule la gravité grâce à un champ magnétique. On flotte à quelques mètres du sol : idéal pour voyager léger ou déménager un piano.",
+      "statut": "Interdit sur l'autoroute"
+    },
+    {
+      "id": "chaussettes_jumelles",
+      "nom": "Les chaussettes jumelles",
+      "categorie": "vie_quotidienne",
+      "periode": "2028",
+      "description": "Chaque chaussette contient une puce reliée à sa jumelle. Dans la machine à laver, elles se retrouvent toutes seules : la fin du grand mystère des chaussettes perdues.",
+      "statut": "En rupture de stock"
+    },
+    {
+      "id": "frigo_negociateur",
+      "nom": "Le frigo négociateur",
+      "categorie": "vie_quotidienne",
+      "periode": "2034",
+      "description": "Un réfrigérateur qui surveille ce qui manque, compare les prix et négocie vos courses directement avec les magasins. Il est très dur en affaires.",
+      "statut": "12 % de remise en moyenne"
+    },
+    {
+      "id": "pansement_reparateur",
+      "nom": "Le pansement réparateur",
+      "categorie": "biotech",
+      "periode": "2031",
+      "description": "Des milliers de nano-robots cachés dans le pansement referment une plaie en six minutes, sans cicatrice. Fini les points de suture.",
+      "statut": "Disponible en pharmacie"
+    },
+    {
+      "id": "organes_imprimes",
+      "nom": "Les organes imprimés en 3D",
+      "categorie": "biotech",
+      "periode": "2039",
+      "description": "Une imprimante dépose des cellules du patient couche par couche pour fabriquer un cœur, un rein ou un foie 100 % compatible. Plus besoin d'attendre un donneur.",
+      "statut": "Plus de liste d'attente"
+    },
+    {
+      "id": "ferme_verticale",
+      "nom": "La ferme verticale",
+      "categorie": "alimentation",
+      "periode": "2033",
+      "description": "Des tours de trente étages où les fruits et légumes poussent sans terre ni pesticide, éclairés par des LED. On récolte toute l'année, en plein centre-ville.",
+      "statut": "Une tour dans chaque ville"
+    },
+    {
+      "id": "imprimante_repas",
+      "nom": "L'imprimante à repas",
+      "categorie": "alimentation",
+      "periode": "2037",
+      "description": "On choisit un plat, elle l'imprime en quelques minutes à partir de cartouches d'ingrédients. Elle adapte même la recette à vos besoins en vitamines.",
+      "statut": "Dans une cuisine sur trois"
+    },
+    {
+      "id": "route_solaire",
+      "nom": "La route solaire",
+      "categorie": "infrastructure",
+      "periode": "2034",
+      "description": "Une route couverte de panneaux solaires ultra-résistants : elle produit de l'électricité, recharge les voitures pendant qu'elles roulent et fait fondre la neige toute seule.",
+      "statut": "40 000 km de routes équipées"
+    },
+    {
+      "id": "ville_sous_marine",
+      "nom": "La ville sous-marine",
+      "categorie": "infrastructure",
+      "periode": "2043",
+      "description": "Une ville entière sous un dôme de verre, à 50 mètres sous la mer. Elle produit son oxygène grâce aux algues et accueille les réfugiés de la montée des eaux.",
+      "statut": "8 000 habitants"
+    },
+    {
+      "id": "aspirateur_co2",
+      "nom": "L'aspirateur à CO2",
+      "categorie": "climat",
+      "periode": "2032",
+      "description": "Une machine qui aspire le dioxyde de carbone de l'air et le transforme en pierre. Chacune retire autant de CO2 qu'une forêt de dix mille arbres.",
+      "statut": "Mille machines en service"
+    },
+    {
+      "id": "bacterie_anti_plastique",
+      "nom": "La bactérie anti-plastique",
+      "categorie": "climat",
+      "periode": "2030",
+      "description": "Une bactérie modifiée qui digère le plastique en quelques jours et le transforme en eau et en sucre. Elle a permis de nettoyer le continent de plastique du Pacifique.",
+      "statut": "Les océans se nettoient"
+    },
+    {
+      "id": "robot_domestique",
+      "nom": "Le robot domestique",
+      "categorie": "robotique",
+      "periode": "2031",
+      "description": "Il fait le ménage, la vaisselle, sert le café et range les chaussettes jumelles. Il refuse seulement de sortir les poubelles quand il pleut.",
+      "statut": "Un foyer sur deux"
+    },
+    {
+      "id": "exosquelette",
+      "nom": "L'exosquelette",
+      "categorie": "robotique",
+      "periode": "2029",
+      "description": "Une armure motorisée et légère qui permet de soulever 200 kg sans effort. Elle aide les ouvriers, les secouristes, et permet à des personnes paralysées de remarcher.",
+      "statut": "Remboursé par la Sécurité sociale"
+    },
+    {
+      "id": "realite_virtuelle_totale",
+      "nom": "La réalité virtuelle totale",
+      "categorie": "loisirs",
+      "periode": "2039",
+      "description": "Un casque qui stimule directement les cinq sens : on voit, on entend, on touche et on sent un monde virtuel aussi vrai que le monde réel.",
+      "statut": "Déconseillée plus de 4 h par jour"
+    },
+    {
+      "id": "concert_holographique",
+      "nom": "Le concert holographique",
+      "categorie": "loisirs",
+      "periode": "2035",
+      "description": "Des artistes, vivants ou disparus, se produisent en hologramme grandeur nature, dans cent salles du monde en même temps.",
+      "statut": "Complet tous les soirs"
     }
   ]
 }

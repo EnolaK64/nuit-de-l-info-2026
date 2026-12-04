@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Laiton"]
+albedo_color = Color(0.78, 0.62, 0.3, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Velours"]
+albedo_color = Color(0.6, 0.04, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="Poteau"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.95
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="Socle"]
+top_radius = 0.14
+bottom_radius = 0.14
+height = 0.04
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="Boule"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="BoxShape3D" id="Forme"]
+size = Vector3(3.3, 1, 0.15)
+
+[sub_resource type="CylinderMesh" id="Seg0"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.4277
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Seg1"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.4239
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Seg2"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.4214
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Seg3"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.4202
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Seg4"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.4202
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Seg5"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.4214
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Seg6"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.4239
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Seg7"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.4277
+radial_segments = 8
+
+[node name="Barriere" type="StaticBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Forme")
+
+[node name="PoteauG" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.475, 0)
+mesh = SubResource("Poteau")
+surface_material_override/0 = SubResource("Laiton")
+
+[node name="SocleG" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.02, 0)
+mesh = SubResource("Socle")
+surface_material_override/0 = SubResource("Laiton")
+
+[node name="BouleG" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.97, 0)
+mesh = SubResource("Boule")
+surface_material_override/0 = SubResource("Laiton")
+
+[node name="PoteauD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.475, 0)
+mesh = SubResource("Poteau")
+surface_material_override/0 = SubResource("Laiton")
+
+[node name="SocleD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.02, 0)
+mesh = SubResource("Socle")
+surface_material_override/0 = SubResource("Laiton")
+
+[node name="BouleD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.97, 0)
+mesh = SubResource("Boule")
+surface_material_override/0 = SubResource("Laiton")
+
+[node name="Cordon1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.19317, 0.98117, 0, -0.98117, -0.19317, 0, 0, 0, 1, -1.4, 0.86062, 0)
+mesh = SubResource("Seg0")
+surface_material_override/0 = SubResource("Velours")
+
+[node name="Cordon2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.13925, 0.99026, 0, -0.99026, -0.13925, 0, 0, 0, 1, -1, 0.79313, 0)
+mesh = SubResource("Seg1")
+surface_material_override/0 = SubResource("Velours")
+
+[node name="Cordon3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.08408, 0.99646, 0, -0.99646, -0.08408, 0, 0, 0, 1, -0.6, 0.74813, 0)
+mesh = SubResource("Seg2")
+surface_material_override/0 = SubResource("Velours")
+
+[node name="Cordon4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.02811, 0.9996, 0, -0.9996, -0.02811, 0, 0, 0, 1, -0.2, 0.72562, 0)
+mesh = SubResource("Seg3")
+surface_material_override/0 = SubResource("Velours")
+
+[node name="Cordon5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.02811, 0.9996, 0, -0.9996, 0.02811, 0, 0, 0, 1, 0.2, 0.72562, 0)
+mesh = SubResource("Seg4")
+surface_material_override/0 = SubResource("Velours")
+
+[node name="Cordon6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.08408, 0.99646, 0, -0.99646, 0.08408, 0, 0, 0, 1, 0.6, 0.74813, 0)
+mesh = SubResource("Seg5")
+surface_material_override/0 = SubResource("Velours")
+
+[node name="Cordon7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.13925, 0.99026, 0, -0.99026, 0.13925, 0, 0, 0, 1, 1, 0.79313, 0)
+mesh = SubResource("Seg6")
+surface_material_override/0 = SubResource("Velours")
+
+[node name="Cordon8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.19317, 0.98117, 0, -0.98117, 0.19317, 0, 0, 0, 1, 1.4, 0.86062, 0)
+mesh = SubResource("Seg7")
+surface_material_override/0 = SubResource("Velours")

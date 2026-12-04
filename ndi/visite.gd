@@ -10,6 +10,8 @@ signal jetons_changes(total: int)
 @export var distance_max := 7.0       ## distance max pour "regarder" un tableau
 @export var angle_max_deg := 25.0     ## le tableau doit être à peu près au centre de l'écran
 @export var jetons_depart := 3
+@export var jeton_en_regardant := false   ## true = gagner un jeton juste en regardant (sans scanner)
+@export var afficher_hud := false         ## le compteur du scanner affiche déjà les jetons
 
 var jetons := 0
 var temps_vu := {}        # nom du tableau -> secondes regardées
@@ -32,6 +34,33 @@ func _ready() -> void:
 				temps_vu[String(n.name)] = 0.0
 	_creer_hud()
 	_maj_hud()
+	call_deferred("_brancher_scanner")
+
+
+# Le scanner donne +1 jeton par œuvre scannée : on l'ajoute au compteur du musée
+# (c'est ce compteur qu'utilise le casino), et on garde l'affichage du scanner à jour.
+func _brancher_scanner() -> void:
+	var sc = get_tree().get_first_node_in_group("artwork_scanner")
+	if sc == null:
+		return
+	if sc.has_signal("jetons_changed") and not sc.jetons_changed.is_connected(_sur_scan):
+		sc.jetons_changed.connect(_sur_scan)
+	_sync_scanner(0)
+
+
+func _sur_scan(_total: int, delta: int) -> void:
+	if delta > 0:
+		ajouter_jetons(delta)
+
+
+func _sync_scanner(delta: int) -> void:
+	var sc = get_tree().get_first_node_in_group("artwork_scanner")
+	if sc == null:
+		return
+	sc.jetons = jetons
+	var panneau = sc.get("_panel")
+	if panneau and panneau.has_method("update_jetons"):
+		panneau.update_jetons(jetons, delta)
 
 
 func _creer_hud() -> void:
@@ -40,6 +69,7 @@ func _creer_hud() -> void:
 	add_child(calque)
 	_compteur = _label(Color(1, 0.85, 0.2))
 	_compteur.position = Vector2(4, 2)
+	_compteur.visible = afficher_hud
 	calque.add_child(_compteur)
 	_bulle = _label(Color(0.4, 0.95, 1))
 	_bulle.position = Vector2(4, 18)
@@ -91,7 +121,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		var nom := String(t.name)
 		temps_vu[nom] = float(temps_vu.get(nom, 0.0)) + delta
-		if temps_vu[nom] >= duree_pour_jeton and not recompenses.has(nom):
+		if jeton_en_regardant and temps_vu[nom] >= duree_pour_jeton and not recompenses.has(nom):
 			recompenses[nom] = true
 			ajouter_jetons(1)
 			montrer_message("+1 jeton : œuvre découverte !")
@@ -100,6 +130,7 @@ func _physics_process(delta: float) -> void:
 func ajouter_jetons(n: int) -> void:
 	jetons = max(jetons + n, 0)
 	_maj_hud()
+	_sync_scanner(n)
 	jetons_changes.emit(jetons)
 
 
@@ -110,7 +141,7 @@ func montrer_message(texte: String, duree := 2.5) -> void:
 
 
 func set_hud_visible(v: bool) -> void:
-	_compteur.visible = v
+	_compteur.visible = v and afficher_hud
 	if not v:
 		_bulle.visible = false
 
