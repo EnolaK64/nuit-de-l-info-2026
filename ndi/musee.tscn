@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b1bpwnwrteb17"]
 
-[ext_resource type="Script" uid="uid://lf1cvnbmtrpm" path="res://joueur.gd" id="1_gbaiy"]
-
+[ext_resource type="PackedScene" uid="uid://ck25c3e3gipgs" path="res://Character.tscn" id="1_gbaiy"]
 [ext_resource type="PackedScene" path="res://velo.tscn" id="2_velo"]
 
 [sub_resource type="Environment" id="Environment_musee"]
@@ -13,8 +12,6 @@ ambient_light_energy = 0.35
 fog_enabled = true
 fog_light_color = Color(0.05, 0.05, 0.07, 1)
 fog_density = 0.03
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gbaiy"]
 
 [sub_resource type="StandardMaterial3D" id="MatSocleSombre"]
 albedo_color = Color(0.12, 0.12, 0.13, 1)
@@ -271,122 +268,115 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.5, -15)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere2" type="OmniLight3D" parent="Lumieres" unique_id=203694312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.5, -15)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere3" type="OmniLight3D" parent="Lumieres" unique_id=255555737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.5, -15)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere4" type="OmniLight3D" parent="Lumieres" unique_id=1863673106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6.5, -15)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere5" type="OmniLight3D" parent="Lumieres" unique_id=1250797845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.5, -5)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere6" type="OmniLight3D" parent="Lumieres" unique_id=302142728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.5, -5)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere7" type="OmniLight3D" parent="Lumieres" unique_id=885310972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.5, -5)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere8" type="OmniLight3D" parent="Lumieres" unique_id=1351527726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6.5, -5)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere9" type="OmniLight3D" parent="Lumieres" unique_id=224551738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.5, 5)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere10" type="OmniLight3D" parent="Lumieres" unique_id=1189709946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.5, 5)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere11" type="OmniLight3D" parent="Lumieres" unique_id=561060838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.5, 5)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere12" type="OmniLight3D" parent="Lumieres" unique_id=180521324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6.5, 5)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere13" type="OmniLight3D" parent="Lumieres" unique_id=284570285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.5, 15)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere14" type="OmniLight3D" parent="Lumieres" unique_id=1031247021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.5, 15)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere15" type="OmniLight3D" parent="Lumieres" unique_id=998017869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.5, 15)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
 [node name="Lumiere16" type="OmniLight3D" parent="Lumieres" unique_id=250013383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6.5, 15)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 2.5
 shadow_enabled = true
-omni_range = 11
+omni_range = 11.0
 
-[node name="Joueur" type="CharacterBody3D" parent="." unique_id=513290198]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, 18)
-script = ExtResource("1_gbaiy")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Joueur" unique_id=583396964]
-shape = SubResource("CapsuleShape3D_gbaiy")
-
-[node name="Camera3D" type="Camera3D" parent="Joueur" unique_id=706204079]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+[node name="Character" parent="Lumieres" unique_id=1726067877 instance=ExtResource("1_gbaiy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.257281, 1.1626446, 15.891963)
 
 [node name="OeuvreVelo" type="Node3D" parent="." unique_id=1071477686]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.3, 0, 14.5)
