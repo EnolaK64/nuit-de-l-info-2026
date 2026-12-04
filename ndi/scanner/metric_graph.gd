@@ -3,14 +3,19 @@ extends Control
 ## Courbe temps réel monochrome épurée (sans bordure imbriquée) avec seuil critique.
 
 const BG_COLOR := Color(0.078, 0.078, 0.078, 1.0)
+const BG_ALERT := Color(0.135, 0.043, 0.047, 1.0)
 const GRID_COLOR := Color(0.165, 0.165, 0.165, 1.0)
+const GRID_ALERT := Color(0.290, 0.105, 0.115, 1.0)
 const LABEL_COLOR := Color(0.478, 0.478, 0.478, 1.0)
+const LABEL_ALERT := Color(0.740, 0.430, 0.430, 1.0)
 const CRIT_LINE_NORMAL := Color(0.55, 0.55, 0.55, 0.85)
-const CRIT_LINE_ALERT := Color(0.961, 0.961, 0.961, 1.0)
+const CRIT_LINE_ALERT := Color(0.941, 0.322, 0.322, 1.0)
 const CRIT_LABEL_NORMAL := Color(0.70, 0.70, 0.70, 1.0)
-const CRIT_LABEL_ALERT := Color(0.961, 0.961, 0.961, 1.0)
+const CRIT_LABEL_ALERT := Color(0.941, 0.322, 0.322, 1.0)
 const CURVE_COLOR := Color(0.961, 0.961, 0.961, 1.0)
+const CURVE_ALERT := Color(0.941, 0.322, 0.322, 1.0)
 const FILL_COLOR := Color(0.961, 0.961, 0.961, 0.08)
+const FILL_ALERT := Color(0.851, 0.220, 0.220, 0.18)
 
 const LEFT_MARGIN := 40.0
 const RIGHT_MARGIN := 6.0
@@ -40,7 +45,7 @@ func _draw() -> void:
 		return
 
 	var full_rect := Rect2(Vector2.ZERO, size)
-	draw_rect(full_rect, BG_COLOR, true)
+	draw_rect(full_rect, BG_ALERT if _is_alert else BG_COLOR, true)
 
 	var plot_left := LEFT_MARGIN
 	var plot_right := size.x - RIGHT_MARGIN
@@ -53,12 +58,15 @@ func _draw() -> void:
 	if font == null:
 		font = ThemeDB.fallback_font
 
+	var grid_col := GRID_ALERT if _is_alert else GRID_COLOR
+	var label_col := LABEL_ALERT if _is_alert else LABEL_COLOR
+
 	# Lignes de référence discrètes et graduation à gauche.
 	for ref_val in ref_values:
 		if ref_val < min_value or ref_val > max_value:
 			continue
 		var ref_y := _value_to_y(ref_val, plot_top, plot_bottom, plot_height)
-		draw_line(Vector2(plot_left, ref_y), Vector2(plot_right, ref_y), GRID_COLOR, 1.0)
+		draw_line(Vector2(plot_left, ref_y), Vector2(plot_right, ref_y), grid_col, 1.0)
 		var ref_text := "%d%s" % [int(roundf(ref_val)), unit]
 		draw_string(
 			font,
@@ -67,7 +75,7 @@ func _draw() -> void:
 			HORIZONTAL_ALIGNMENT_RIGHT,
 			LEFT_MARGIN - 8.0,
 			LABEL_FONT_SIZE,
-			LABEL_COLOR
+			label_col
 		)
 
 	# Ligne de seuil critique en pointillés.
@@ -107,6 +115,9 @@ func _draw() -> void:
 			var py := _value_to_y(_history[start_idx + i], plot_top, plot_bottom, plot_height)
 			points[i] = Vector2(px, py)
 
+		var curve_col := CURVE_ALERT if _is_alert else CURVE_COLOR
+		var fill_col := FILL_ALERT if _is_alert else FILL_COLOR
+
 		if visible_count >= 2:
 			var fill_poly := PackedVector2Array()
 			fill_poly.resize(visible_count + 2)
@@ -114,11 +125,11 @@ func _draw() -> void:
 				fill_poly[i] = points[i]
 			fill_poly[visible_count] = Vector2(points[visible_count - 1].x, plot_bottom)
 			fill_poly[visible_count + 1] = Vector2(points[0].x, plot_bottom)
-			draw_colored_polygon(fill_poly, FILL_COLOR)
-			draw_polyline(points, CURVE_COLOR, 1.75, true)
+			draw_colored_polygon(fill_poly, fill_col)
+			draw_polyline(points, curve_col, 1.75, true)
 
 		var latest := points[visible_count - 1]
-		draw_circle(latest, 2.5, CURVE_COLOR)
+		draw_circle(latest, 2.5, curve_col)
 
 
 func _value_to_y(val: float, plot_top: float, plot_bottom: float, plot_height: float) -> float:

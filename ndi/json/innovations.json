@@ -91,6 +91,22 @@
       "periode": "Pré-biométrique",
       "statut": "Archaïque",
       "description": "Petit morceau de métal dentelé qu'il fallait glisser dans une serrure et tourner pour ouvrir une porte. Les jeunes générations trouvent cela complètement archaïque comparé à l'ouverture biométrique ou neurale, et se demandent comment on faisait quand on avait « perdu ses clés »."
+    },
+    {
+      "id": "machine_memoire",
+      "nom": "Machine à mémoire",
+      "categorie": "neurotechnologie",
+      "periode": "2029–2038",
+      "statut": "Remplacée par la mémoire neurale ambiante",
+      "description": "Appareil de dépôt et d'archivage matériel de la mémoire composé d'un casque à tubes et d'une ampoule de conservation externe. Cet ancêtre du stockage de masse physique permettait de sauvegarder souvenirs et données avant l'avènement de la mémoire neurale ambiante."
+    },
+    {
+      "id": "manifeste_musee",
+      "nom": "Manifeste du Musée (2006–2046)",
+      "categorie": "patrimoine",
+      "periode": "2006–2046",
+      "statut": "Archive inaugurale",
+      "description": "Plaque inaugurale portant la mention « Musée : Nous ne savons pas à quoi cela ressemble ». Elle rappelle l'ambition de cette institution dédiée à quarante ans d'innovations techniques devenues si lointaines que les conservateurs peinent parfois à en reconstituer l'apparence exacte."
     }
   ]
 }

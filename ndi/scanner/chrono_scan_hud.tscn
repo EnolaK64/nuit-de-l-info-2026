@@ -37,13 +37,13 @@ mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="ToggleButton" type="Button" parent="Root/TopRightAnchor"]
-custom_minimum_size = Vector2(210, 32)
+custom_minimum_size = Vector2(160, 32)
 layout_mode = 2
 size_flags_horizontal = 8
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 13
-text = "2.0 m   24.0 °C   2.0 µT   ▾"
+text = "23.0 °C   0.5 µT   ▾"
 
 [node name="GraphPanel" type="PanelContainer" parent="Root/TopRightAnchor"]
 visible = false
@@ -91,6 +91,7 @@ text = "?"
 layout_mode = 2
 
 [node name="DistanceSection" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 5
 
@@ -107,15 +108,15 @@ text = "Distance"
 [node name="DistanceValue" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection/DistanceHeader"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "2.00 m"
+text = "0.00 m"
 horizontal_alignment = 2
 
 [node name="DistanceBar" type="ProgressBar" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection"]
 custom_minimum_size = Vector2(0, 6)
 layout_mode = 2
-max_value = 3.0
+max_value = 5.0
 step = 0.01
-value = 2.0
+value = 0.0
 show_percentage = false
 
 [node name="TempSection" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
@@ -135,7 +136,7 @@ text = "Température"
 [node name="TempValue" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/TempSection/TempHeader"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "24.0 °C"
+text = "23.0 °C"
 horizontal_alignment = 2
 
 [node name="TemperatureGraph" type="Control" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/TempSection"]
@@ -143,10 +144,10 @@ custom_minimum_size = Vector2(332, 92)
 layout_mode = 2
 script = ExtResource("3_graph")
 min_value = 15.0
-max_value = 80.0
-critical_value = 65.0
+max_value = 55.0
+critical_value = 43.0
 unit = "°C"
-ref_values = PackedFloat32Array(20, 40)
+ref_values = PackedFloat32Array(23, 35)
 
 [node name="RadSection" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
 layout_mode = 2
@@ -165,7 +166,7 @@ text = "Rayonnement EM"
 [node name="RadValue" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/RadSection/RadHeader"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "2.0 µT"
+text = "0.5 µT"
 horizontal_alignment = 2
 
 [node name="RadiationGraph" type="Control" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/RadSection"]
@@ -173,10 +174,10 @@ custom_minimum_size = Vector2(332, 92)
 layout_mode = 2
 script = ExtResource("3_graph")
 min_value = 0.0
-max_value = 100.0
-critical_value = 80.0
+max_value = 150.0
+critical_value = 100.0
 unit = "µT"
-ref_values = PackedFloat32Array(20, 50)
+ref_values = PackedFloat32Array(25, 50)
 
 [node name="AlertLabel" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
 visible = false
@@ -197,6 +198,12 @@ text = "Journal"
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = ""
+autowrap_mode = 3
+
+[node name="StandardsNote" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Seuils médicaux : 43 °C (IEC 60601-2-37)   100 µT (ICNIRP)"
 autowrap_mode = 3
 
 [node name="SimulateExceedanceButton" type="Button" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]

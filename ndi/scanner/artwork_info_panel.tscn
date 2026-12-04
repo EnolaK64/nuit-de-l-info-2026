@@ -1,0 +1,245 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scanner/artwork_info_panel.gd" id="1_panel"]
+
+[node name="ArtworkInfoPanel" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_panel")
+
+[node name="JetonHud" type="PanelContainer" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="JetonMargin" type="MarginContainer" parent="JetonHud"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="JetonRow" type="HBoxContainer" parent="JetonHud/JetonMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="JetonTick" type="ColorRect" parent="JetonHud/JetonMargin/JetonRow"]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.78, 0.62, 0.3, 1)
+
+[node name="JetonCountLabel" type="Label" parent="JetonHud/JetonMargin/JetonRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "0 jeton"
+
+[node name="ScanPrompt" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -36.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PromptMargin" type="MarginContainer" parent="ScanPrompt"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="PromptRow" type="HBoxContainer" parent="ScanPrompt/PromptMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="BrassTick" type="ColorRect" parent="ScanPrompt/PromptMargin/PromptRow"]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.78, 0.62, 0.3, 1)
+
+[node name="PromptText" type="VBoxContainer" parent="ScanPrompt/PromptMargin/PromptRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="PromptTitle" type="Label" parent="ScanPrompt/PromptMargin/PromptRow/PromptText"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = ""
+
+[node name="PromptHint" type="Label" parent="ScanPrompt/PromptMargin/PromptRow/PromptText"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Appuyer sur E ou cliquer pour analyser"
+
+[node name="InfoOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Backdrop" type="ColorRect" parent="InfoOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.02, 0.025, 0.58)
+
+[node name="CenterHolder" type="CenterContainer" parent="InfoOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Placard" type="PanelContainer" parent="InfoOverlay/CenterHolder"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="PlacardStack" type="VBoxContainer" parent="InfoOverlay/CenterHolder/Placard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="BrassTopBar" type="ColorRect" parent="InfoOverlay/CenterHolder/Placard/PlacardStack"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.78, 0.62, 0.3, 1)
+
+[node name="PlacardMargin" type="MarginContainer" parent="InfoOverlay/CenterHolder/Placard/PlacardStack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Columns" type="HBoxContainer" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="LeftColumn" type="VBoxContainer" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="PreviewFrame" type="PanelContainer" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/LeftColumn"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ArtworkPreview" type="TextureRect" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/LeftColumn/PreviewFrame"]
+custom_minimum_size = Vector2(210, 260)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArchiveProgressTrack" type="ColorRect" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/LeftColumn"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.153, 0.153, 0.169, 1)
+
+[node name="ArchiveProgressFill" type="ColorRect" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/LeftColumn/ArchiveProgressTrack"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.78, 0.62, 0.3, 1)
+
+[node name="ArchiveCounter" type="Label" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/LeftColumn"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = "0 sur 13 œuvres archivées"
+
+[node name="JetonRewardLabel" type="Label" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/LeftColumn"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = ""
+
+[node name="RightColumn" type="VBoxContainer" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/RightColumn"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/line_spacing = 2
+theme_override_font_sizes/font_size = 22
+text = ""
+autowrap_mode = 3
+
+[node name="MetaGrid" type="GridContainer" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/RightColumn"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="Rule" type="HSeparator" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/RightColumn"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DescriptionLabel" type="Label" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/RightColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 14
+text = ""
+autowrap_mode = 3
+
+[node name="FooterRow" type="HBoxContainer" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/RightColumn"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="ShortcutHint" type="Label" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/RightColumn/FooterRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Échap"
+
+[node name="CloseButton" type="Button" parent="InfoOverlay/CenterHolder/Placard/PlacardStack/PlacardMargin/Columns/RightColumn/FooterRow"]
+custom_minimum_size = Vector2(96, 32)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+text = "Fermer"

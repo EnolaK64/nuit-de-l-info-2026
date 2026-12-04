@@ -1,10 +1,12 @@
 class_name ChronoScanSensor
 extends Node
-## Jumeau numérique autonome du boîtier scanner ChronoScan-46 (distance, température, rayonnement EM).
+## Jumeau numérique du boîtier scanner ChronoScan-46 calibré sur les normes médicales :
+## - Température (°C) : IEC 60601-1 & IEC 60601-2-37 (sonde d'imagerie médicale portable)
+## - Rayonnement EM (µT) : Recommandation UE 1999/519/CE & ICNIRP 1998/2010
 
 enum State { IDLE, SCAN, ALERT }
 
-signal telemetry_updated(distance: float, temperature: float, radiation: float, current_state: int)
+signal telemetry_updated(has_target: bool, distance: float, temperature: float, radiation: float, current_state: int)
 signal state_changed(new_state: int)
 signal logs_updated(logs: Array[String])
 
@@ -13,48 +15,65 @@ const HISTORY_SIZE := 30
 const INITIAL_HISTORY_POINTS := 10
 const MAX_LOGS := 5
 
-const DIST_MIN := 0.5
-const DIST_MAX := 3.0
-const DIST_REST := 2.0
-const DIST_SCAN_THRESHOLD := 1.5
-const DIST_CRITICAL := 0.4
-const DIST_SAFE_RECOVERY := 0.65
+# Température (°C) — IEC 60601-1 & IEC 60601-2-37
+const TEMP_REST := 23.0
+const TEMP_SCAN_TARGET := 40.5
+const TEMP_CRITICAL := 43.0
+const TEMP_SAFE_RECOVERY := 36.0
+const TEMP_OVERHEAT_SPIKE := 48.5
+const TEMP_MIN := 18.0
+const TEMP_MAX := 55.0
 
-const TEMP_REST := 24.0
-const TEMP_SCAN_MAX := 50.0
-const TEMP_CRITICAL := 65.0
-const TEMP_SAFE_RECOVERY := 55.0
-
-const RAD_REST := 2.0
-const RAD_SCAN_MAX := 58.0
-const RAD_CRITICAL := 80.0
+# Rayonnement EM (µT) — UE 1999/519/CE & ICNIRP 1998/2010
+const RAD_REST := 0.5
+const RAD_SCAN_TARGET := 78.0
+const RAD_CRITICAL := 100.0
 const RAD_SAFE_RECOVERY := 65.0
+const RAD_OVERHEAT_SPIKE := 135.0
+const RAD_MIN := 0.2
+const RAD_MAX := 150.0
 
-const INERTIA := 0.15
+# Dynamique asymétrique : montée franche lors d'un scan, descente douce au repos
+const TEMP_RISE_RATE := 0.42
+const RAD_RISE_RATE := 0.46
+const TEMP_COOL_RATE := 0.06
+const RAD_COOL_RATE := 0.075
+const ALERT_COOL_RATE := 0.14
 
-var distance: float = 1.75
+const TEMP_NOISE := 0.12
+const RAD_NOISE := 0.35
+
+const SCAN_BURST_DURATION := 2.5
+const WARM_SCAN_THRESHOLD := 34.0
+const WARM_TEMP_BOOST := 3.5
+const WARM_RAD_BOOST := 18.0
+const SCAN_TEMP_TARGET_CAP := 46.0
+const SCAN_RAD_TARGET_CAP := 112.0
+
+var has_target: bool = false
+var distance: float = -1.0
 var temperature: float = TEMP_REST
 var radiation: float = RAD_REST
 var state: State = State.IDLE
 
 var temp_history: PackedFloat32Array = PackedFloat32Array()
 var radiation_history: PackedFloat32Array = PackedFloat32Array()
-var distance_history: PackedFloat32Array = PackedFloat32Array()
 var logs: Array[String] = []
 
 var _timer: Timer
-var _elapsed: float = 0.0
+var _scan_burst_remaining: float = 0.0
+var _scan_temp_target: float = TEMP_SCAN_TARGET
+var _scan_rad_target: float = RAD_SCAN_TARGET
+var _last_emitted_distance: float = -1.0
 var _has_custom_target: bool = false
-var _target_name: String = ""
-var _custom_temp_target: float = TEMP_REST
-var _custom_rad_target: float = RAD_REST
-var _custom_dist_target: float = 0.9
+var _custom_target_name: String = ""
+var _custom_temp_target: float = TEMP_SCAN_TARGET
+var _custom_rad_target: float = RAD_SCAN_TARGET
 
 
 func _ready() -> void:
-	if distance_history.is_empty():
+	if temp_history.is_empty():
 		for _i in range(INITIAL_HISTORY_POINTS):
-			distance_history.append(distance)
 			temp_history.append(temperature)
 			radiation_history.append(radiation)
 
@@ -73,100 +92,118 @@ func _on_timer_timeout() -> void:
 	step_simulation(TICK_INTERVAL)
 
 
-func step_simulation(dt: float = TICK_INTERVAL) -> void:
-	_elapsed += dt
+func set_artwork_sight(is_looking: bool, real_distance: float = -1.0) -> void:
+	var new_distance := maxf(real_distance, 0.0) if is_looking else -1.0
+	var target_changed := has_target != is_looking
+	has_target = is_looking
+	distance = new_distance
+
+	if target_changed or (is_looking and absf(distance - _last_emitted_distance) >= 0.02):
+		_last_emitted_distance = distance
+		telemetry_updated.emit(has_target, distance, temperature, radiation, state)
+
+
+func trigger_scan_burst(artwork_name: String = "") -> void:
+	if state == State.ALERT:
+		_add_log("Scan bloqué : refroidissement en cours")
+		return
+
+	_scan_burst_remaining = SCAN_BURST_DURATION
+
+	if temperature > WARM_SCAN_THRESHOLD:
+		_scan_temp_target = minf(maxf(_scan_temp_target, TEMP_SCAN_TARGET) + WARM_TEMP_BOOST, SCAN_TEMP_TARGET_CAP)
+		_scan_rad_target = minf(maxf(_scan_rad_target, RAD_SCAN_TARGET) + WARM_RAD_BOOST, SCAN_RAD_TARGET_CAP)
+	else:
+		_scan_temp_target = _custom_temp_target if _has_custom_target else TEMP_SCAN_TARGET
+		_scan_rad_target = _custom_rad_target if _has_custom_target else RAD_SCAN_TARGET
+
 	var prev_state := state
+	state = State.SCAN
+	_add_log("Scan : %s" % artwork_name if not artwork_name.is_empty() else "Scan en cours")
+
+	if state != prev_state:
+		state_changed.emit(state)
+
+	step_simulation(TICK_INTERVAL)
+
+
+func step_simulation(dt: float = TICK_INTERVAL) -> void:
+	var prev_state := state
+	_scan_burst_remaining = maxf(_scan_burst_remaining - dt, 0.0)
 
 	if state == State.ALERT:
-		# Scan mis en pause : retour progressif vers la zone sûre.
-		distance += (DIST_REST - distance) * INERTIA + randf_range(-0.02, 0.02)
-		temperature += (TEMP_REST - temperature) * INERTIA + randf_range(-0.2, 0.2)
-		radiation += (RAD_REST - radiation) * INERTIA + randf_range(-0.2, 0.2)
+		_scan_burst_remaining = 0.0
+		temperature += (TEMP_REST - temperature) * ALERT_COOL_RATE + randf_range(-TEMP_NOISE, TEMP_NOISE)
+		radiation += (RAD_REST - radiation) * ALERT_COOL_RATE + randf_range(-RAD_NOISE, RAD_NOISE)
 
-		distance = clampf(distance, 0.1, 3.5)
-		temperature = clampf(temperature, 18.0, 95.0)
-		radiation = clampf(radiation, 1.5, 100.0)
+		temperature = clampf(temperature, TEMP_MIN, TEMP_MAX)
+		radiation = clampf(radiation, RAD_MIN, RAD_MAX)
 
-		if temperature <= TEMP_SAFE_RECOVERY and radiation <= RAD_SAFE_RECOVERY and distance >= DIST_SAFE_RECOVERY:
+		if temperature <= TEMP_SAFE_RECOVERY and radiation <= RAD_SAFE_RECOVERY:
 			state = State.IDLE
+			_scan_temp_target = TEMP_SCAN_TARGET
+			_scan_rad_target = RAD_SCAN_TARGET
 			_add_log("Retour en zone sûre")
 	else:
-		var dist_target: float
-		var temp_target: float
-		var rad_target: float
-
-		if _has_custom_target:
-			dist_target = _custom_dist_target
-			temp_target = _custom_temp_target
-			rad_target = _custom_rad_target
+		if _scan_burst_remaining > 0.0:
+			temperature += (_scan_temp_target - temperature) * TEMP_RISE_RATE + randf_range(-TEMP_NOISE, TEMP_NOISE)
+			radiation += (_scan_rad_target - radiation) * RAD_RISE_RATE + randf_range(-RAD_NOISE, RAD_NOISE)
+			state = State.SCAN
 		else:
-			# Onde lente simulant l'approche et l'éloignement naturel d'une vitrine (0.65 m à 2.80 m).
-			dist_target = 1.725 - 1.075 * sin(_elapsed * 0.14)
+			temperature += (TEMP_REST - temperature) * TEMP_COOL_RATE + randf_range(-TEMP_NOISE, TEMP_NOISE)
+			radiation += (RAD_REST - radiation) * RAD_COOL_RATE + randf_range(-RAD_NOISE, RAD_NOISE)
+			if state == State.SCAN:
+				state = State.IDLE
+				_add_log("Retour en mode VEILLE")
 
-			if distance < DIST_SCAN_THRESHOLD:
-				var prox := clampf((DIST_SCAN_THRESHOLD - distance) / (DIST_SCAN_THRESHOLD - DIST_MIN), 0.0, 1.0)
-				temp_target = lerpf(TEMP_REST, TEMP_SCAN_MAX, prox)
-				rad_target = lerpf(4.5, RAD_SCAN_MAX, prox)
-			else:
-				var idle_prox := clampf((DIST_MAX - distance) / (DIST_MAX - DIST_SCAN_THRESHOLD), 0.0, 1.0)
-				temp_target = TEMP_REST
-				rad_target = lerpf(RAD_REST, 4.5, idle_prox)
+		temperature = clampf(temperature, TEMP_MIN, TEMP_MAX)
+		radiation = clampf(radiation, RAD_MIN, RAD_MAX)
 
-		distance += (dist_target - distance) * INERTIA + randf_range(-0.04, 0.04)
-		temperature += (temp_target - temperature) * INERTIA + randf_range(-0.3, 0.3)
-		radiation += (rad_target - radiation) * INERTIA + randf_range(-0.3, 0.3)
-
-		distance = clampf(distance, 0.1, 3.5)
-		temperature = clampf(temperature, 18.0, 95.0)
-		radiation = clampf(radiation, 1.5, 100.0)
-
-		if temperature >= TEMP_CRITICAL or radiation >= RAD_CRITICAL or distance < DIST_CRITICAL:
+		if temperature >= TEMP_CRITICAL or radiation >= RAD_CRITICAL:
+			_scan_burst_remaining = 0.0
 			state = State.ALERT
-			_add_log("Alerte seuil : refroidissement et blindage EM activés")
-		else:
-			var next_state := State.SCAN if distance < DIST_SCAN_THRESHOLD else State.IDLE
-			if next_state != state:
-				state = next_state
-				if state == State.SCAN:
-					_add_log("Passage en mode SCAN")
-				else:
-					_add_log("Retour en mode VEILLE")
+			_add_log("Alerte seuil (IEC 60601 / ICNIRP) : refroidissement et blindage EM")
 
 	_append_histories()
 
 	if state != prev_state:
 		state_changed.emit(state)
-	telemetry_updated.emit(distance, temperature, radiation, state)
+	_last_emitted_distance = distance
+	telemetry_updated.emit(has_target, distance, temperature, radiation, state)
 
 
 func simulate_exceedance() -> void:
 	var prev_state := state
-	temperature = 72.5
-	radiation = 89.0
-	distance = 0.35
+	temperature = TEMP_OVERHEAT_SPIKE
+	radiation = RAD_OVERHEAT_SPIKE
+	_scan_burst_remaining = 0.0
 	state = State.ALERT
 
 	_append_histories()
-	_add_log("Alerte seuil : refroidissement et blindage EM activés")
+	_add_log("Alerte seuil (IEC 60601 / ICNIRP) : refroidissement et blindage EM")
 
 	if state != prev_state:
 		state_changed.emit(state)
-	telemetry_updated.emit(distance, temperature, radiation, state)
+	_last_emitted_distance = distance
+	telemetry_updated.emit(has_target, distance, temperature, radiation, state)
 
 
-func set_cible_scan(nom: String, temp_cible: float, ray_cible: float, dist_cible: float = 0.9) -> void:
+func set_cible_scan(nom: String, temp_cible: float = TEMP_SCAN_TARGET, ray_cible: float = RAD_SCAN_TARGET, dist_cible: float = -1.0) -> void:
 	_has_custom_target = true
-	_target_name = nom
-	_custom_temp_target = temp_cible
-	_custom_rad_target = ray_cible
-	_custom_dist_target = dist_cible
-	if not nom.is_empty():
-		_add_log("Cible détectée : %s" % nom)
+	_custom_target_name = nom
+	_custom_temp_target = clampf(temp_cible, TEMP_REST, TEMP_MAX)
+	_custom_rad_target = clampf(ray_cible, RAD_REST, RAD_MAX)
+	if dist_cible >= 0.0:
+		set_artwork_sight(true, dist_cible)
+	trigger_scan_burst(nom)
 
 
 func clear_cible_scan() -> void:
 	_has_custom_target = false
-	_target_name = ""
+	_custom_target_name = ""
+	_custom_temp_target = TEMP_SCAN_TARGET
+	_custom_rad_target = RAD_SCAN_TARGET
+	set_artwork_sight(false, -1.0)
 
 
 func get_state_label() -> String:
@@ -180,7 +217,6 @@ func get_state_label() -> String:
 
 
 func _append_histories() -> void:
-	distance_history = _push_history(distance_history, distance)
 	temp_history = _push_history(temp_history, temperature)
 	radiation_history = _push_history(radiation_history, radiation)
 
