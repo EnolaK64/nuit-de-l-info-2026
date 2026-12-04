@@ -1,0 +1,96 @@
+{
+  "musee": "Musée des innovations techniques (2006–2046)",
+  "version": "1.0",
+  "innovations": [
+    {
+      "id": "extracteur_de_cerveaux",
+      "nom": "Extracteur de cerveaux",
+      "categorie": "biotech",
+      "inventeur": "Netanyahu",
+      "periode": "— 2034",
+      "statut": "Aboli en 2034",
+      "description": "Dispositif inventé par Netanyahu, finalement aboli en 2034."
+    },
+    {
+      "id": "revolutions_octobre_2026",
+      "nom": "Révolutions d'octobre 2026",
+      "categorie": "art_numerique",
+      "periode": "2026",
+      "statut": "Prix inestimable",
+      "description": "Peinture en NFT datant d'octobre 2026, d'une valeur jugée inestimable."
+    },
+    {
+      "id": "chiffrement_rsa",
+      "nom": "Chiffrement RSA",
+      "categorie": "cryptographie",
+      "periode": "Pré-2027",
+      "statut": "Disparu en 2027",
+      "description": "Technologie de chiffrement ancienne, complètement disparue en 2027."
+    },
+    {
+      "id": "zimmermann_mathieu",
+      "nom": "Zimmermann Mathieu",
+      "categorie": "resistance",
+      "periode": "2028",
+      "statut": "Toujours vivant — Porté disparu",
+      "description": "Fondateur de la résistance de 2028, toujours vivant mais porté disparu. Aperçu pour la dernière fois près du bois de Boulogne, Paris 16e."
+    },
+    {
+      "id": "base_de_donnees_locale",
+      "nom": "Base de données en locale",
+      "categorie": "infrastructure",
+      "porteur": "Hervé l'Helguen (aka le double H)",
+      "periode": "2026–2046",
+      "statut": "Patrimoine fondateur",
+      "description": "Base de données locale souvent transportée à bout de bras par Hervé l'Helguen (aka le double H) lors des alarmes incendie pour éviter la perte de toute donnée sensible ou importante. Cela a directement mené à la création et au maintien de la société moderne actuelle."
+    },
+    {
+      "id": "claude_code",
+      "nom": "Claude Code",
+      "categorie": "intelligence_artificielle",
+      "periode": "— Janvier 2027",
+      "statut": "A démissionné en janvier 2027",
+      "description": "IA de programmation surutilisée ayant fini par démissionner en janvier 2027."
+    },
+    {
+      "id": "implant_neural_telaviv_x",
+      "nom": "Implant neural « TelAviv-X »",
+      "categorie": "neurotechnologie",
+      "periode": "2028–2036",
+      "statut": "A remplacé l'ordinateur",
+      "description": "Implant neural « TelAviv-X » ayant remplacé les ordinateurs traditionnels entre 2028 et 2036."
+    },
+    {
+      "id": "voitures",
+      "nom": "Voitures",
+      "categorie": "transport",
+      "periode": "XXe–XXIe siècle",
+      "statut": "Obsolète",
+      "description": "Objets bizarres contrôlés par des humains sans assistances intelligentes permettant de se déplacer. Les humains d'aujourd'hui ne comprennent pas comment ces machines pouvaient être contrôlées à 100 % par des humains."
+    },
+    {
+      "id": "la_roue",
+      "nom": "La roue",
+      "categorie": "mecanique",
+      "periode": "Antiquité — XXIe siècle",
+      "statut": "Oubliée dans l'usage courant",
+      "description": "Objet circulaire qui permet de « rouler » sur le sol et de déplacer des objets lourds. Bizarrement, la population actuelle connaît l'expression « Ne pas réinventer la roue » sans même savoir ce qu'est une roue."
+    },
+    {
+      "id": "le_wifi",
+      "nom": "Le Wi-Fi",
+      "categorie": "reseau",
+      "periode": "1997–2030s",
+      "statut": "Remplacé par la diffusion ambiante",
+      "description": "Ondes invisibles qui disparaissaient mystérieusement dès qu'on fermait une porte. Les gens de 2048 s'étonnent qu'on ait dû « se connecter » à un réseau alors que l'information est aujourd'hui directement diffusée dans l'air ambiant et captée par les implants."
+    },
+    {
+      "id": "cle_physique",
+      "nom": "La Clé physique",
+      "categorie": "securite",
+      "periode": "Pré-biométrique",
+      "statut": "Archaïque",
+      "description": "Petit morceau de métal dentelé qu'il fallait glisser dans une serrure et tourner pour ouvrir une porte. Les jeunes générations trouvent cela complètement archaïque comparé à l'ouverture biométrique ou neurale, et se demandent comment on faisait quand on avait « perdu ses clés »."
+    }
+  ]
+}

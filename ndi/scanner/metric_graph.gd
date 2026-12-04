@@ -1,24 +1,22 @@
 class_name MetricGraph
 extends Control
-## Widget de courbe temps réel monochrome (noir/gris/blanc) avec ligne de seuil critique.
+## Courbe temps réel monochrome épurée (sans bordure imbriquée) avec seuil critique.
 
-const BG_COLOR := Color(0.06, 0.06, 0.06, 0.95)
-const BORDER_NORMAL := Color(0.35, 0.35, 0.35, 1.0)
-const BORDER_ALERT := Color(1.0, 1.0, 1.0, 1.0)
-const GRID_COLOR := Color(0.20, 0.20, 0.20, 1.0)
-const LABEL_COLOR := Color(0.55, 0.55, 0.55, 1.0)
-const CRIT_LINE_NORMAL := Color(0.75, 0.75, 0.75, 0.90)
-const CRIT_LINE_ALERT := Color(1.0, 1.0, 1.0, 1.0)
-const CRIT_LABEL_NORMAL := Color(0.85, 0.85, 0.85, 1.0)
-const CRIT_LABEL_ALERT := Color(1.0, 1.0, 1.0, 1.0)
-const CURVE_COLOR := Color(1.0, 1.0, 1.0, 1.0)
-const FILL_COLOR := Color(1.0, 1.0, 1.0, 0.12)
+const BG_COLOR := Color(0.078, 0.078, 0.078, 1.0)
+const GRID_COLOR := Color(0.165, 0.165, 0.165, 1.0)
+const LABEL_COLOR := Color(0.478, 0.478, 0.478, 1.0)
+const CRIT_LINE_NORMAL := Color(0.55, 0.55, 0.55, 0.85)
+const CRIT_LINE_ALERT := Color(0.961, 0.961, 0.961, 1.0)
+const CRIT_LABEL_NORMAL := Color(0.70, 0.70, 0.70, 1.0)
+const CRIT_LABEL_ALERT := Color(0.961, 0.961, 0.961, 1.0)
+const CURVE_COLOR := Color(0.961, 0.961, 0.961, 1.0)
+const FILL_COLOR := Color(0.961, 0.961, 0.961, 0.08)
 
-const LEFT_MARGIN := 44.0
-const RIGHT_MARGIN := 8.0
-const TOP_MARGIN := 8.0
-const BOTTOM_MARGIN := 8.0
-const LABEL_FONT_SIZE := 11
+const LEFT_MARGIN := 40.0
+const RIGHT_MARGIN := 6.0
+const TOP_MARGIN := 6.0
+const BOTTOM_MARGIN := 6.0
+const LABEL_FONT_SIZE := 10
 
 @export var min_value: float = 0.0
 @export var max_value: float = 100.0
@@ -55,7 +53,7 @@ func _draw() -> void:
 	if font == null:
 		font = ThemeDB.fallback_font
 
-	# Lignes de référence et graduation à gauche.
+	# Lignes de référence discrètes et graduation à gauche.
 	for ref_val in ref_values:
 		if ref_val < min_value or ref_val > max_value:
 			continue
@@ -64,10 +62,10 @@ func _draw() -> void:
 		var ref_text := "%d%s" % [int(roundf(ref_val)), unit]
 		draw_string(
 			font,
-			Vector2(2.0, ref_y + 4.0),
+			Vector2(2.0, clampf(ref_y + 3.5, 11.0, size.y - 2.0)),
 			ref_text,
 			HORIZONTAL_ALIGNMENT_RIGHT,
-			LEFT_MARGIN - 6.0,
+			LEFT_MARGIN - 8.0,
 			LABEL_FONT_SIZE,
 			LABEL_COLOR
 		)
@@ -81,20 +79,20 @@ func _draw() -> void:
 		Vector2(plot_right, crit_y),
 		crit_line_color,
 		1.0,
-		5.0
+		4.0
 	)
 	var crit_text := "%d%s" % [int(roundf(critical_value)), unit]
 	draw_string(
 		font,
-		Vector2(2.0, crit_y + 4.0),
+		Vector2(2.0, clampf(crit_y + 3.5, 11.0, size.y - 2.0)),
 		crit_text,
 		HORIZONTAL_ALIGNMENT_RIGHT,
-		LEFT_MARGIN - 6.0,
+		LEFT_MARGIN - 8.0,
 		LABEL_FONT_SIZE,
 		crit_label_color
 	)
 
-	# Courbe temps réel + remplissage translucide + point courant.
+	# Courbe temps réel + remplissage léger + point courant.
 	var total := _history.size()
 	if total > 0:
 		var visible_count := mini(total, maxi(max_points, 2))
@@ -117,14 +115,10 @@ func _draw() -> void:
 			fill_poly[visible_count] = Vector2(points[visible_count - 1].x, plot_bottom)
 			fill_poly[visible_count + 1] = Vector2(points[0].x, plot_bottom)
 			draw_colored_polygon(fill_poly, FILL_COLOR)
-			draw_polyline(points, CURVE_COLOR, 2.0, true)
+			draw_polyline(points, CURVE_COLOR, 1.75, true)
 
 		var latest := points[visible_count - 1]
-		draw_circle(latest, 3.0, CURVE_COLOR)
-
-	# Bordure extérieure.
-	var border_color := BORDER_ALERT if _is_alert else BORDER_NORMAL
-	draw_rect(full_rect, border_color, false, 1.0)
+		draw_circle(latest, 2.5, CURVE_COLOR)
 
 
 func _value_to_y(val: float, plot_top: float, plot_bottom: float, plot_height: float) -> float:

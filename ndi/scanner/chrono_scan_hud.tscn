@@ -34,16 +34,16 @@ offset_right = -16.0
 offset_bottom = 16.0
 grow_horizontal = 0
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="ToggleButton" type="Button" parent="Root/TopRightAnchor"]
-custom_minimum_size = Vector2(220, 34)
+custom_minimum_size = Vector2(210, 32)
 layout_mode = 2
 size_flags_horizontal = 8
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 13
-text = "2.0 m | 24.0 °C | 2.0 µT  ▾"
+text = "2.0 m   24.0 °C   2.0 µT   ▾"
 
 [node name="GraphPanel" type="PanelContainer" parent="Root/TopRightAnchor"]
 visible = false
@@ -53,18 +53,18 @@ size_flags_horizontal = 8
 
 [node name="Margin" type="MarginContainer" parent="Root/TopRightAnchor/GraphPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
 
 [node name="Content" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 9
 
 [node name="Header" type="HBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 
 [node name="TitleLabel" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/Header"]
 layout_mode = 2
@@ -74,12 +74,12 @@ text = "ChronoScan-46"
 
 [node name="StateBadge" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/Header"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "VEILLE"
+theme_override_font_sizes/font_size = 11
+text = "Veille"
 horizontal_alignment = 2
 
 [node name="HelpButton" type="Button" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/Header"]
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(22, 22)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -87,9 +87,12 @@ tooltip_text = "À propos de ChronoScan-46"
 theme_override_font_sizes/font_size = 12
 text = "?"
 
+[node name="Divider1" type="HSeparator" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+layout_mode = 2
+
 [node name="DistanceSection" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
 layout_mode = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 5
 
 [node name="DistanceHeader" type="HBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection"]
 layout_mode = 2
@@ -97,31 +100,27 @@ layout_mode = 2
 [node name="DistanceTitle" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection/DistanceHeader"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 8
 theme_override_font_sizes/font_size = 12
 text = "Distance"
 
 [node name="DistanceValue" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection/DistanceHeader"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 16
 text = "2.00 m"
 horizontal_alignment = 2
 
 [node name="DistanceBar" type="ProgressBar" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection"]
-custom_minimum_size = Vector2(0, 10)
+custom_minimum_size = Vector2(0, 6)
 layout_mode = 2
 max_value = 3.0
 step = 0.01
 value = 2.0
 show_percentage = false
 
-[node name="DistanceHint" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/DistanceSection"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "(scan < 1.5 m | critique < 0.4 m)"
-
 [node name="TempSection" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
 layout_mode = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 5
 
 [node name="TempHeader" type="HBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/TempSection"]
 layout_mode = 2
@@ -129,17 +128,18 @@ layout_mode = 2
 [node name="TempTitle" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/TempSection/TempHeader"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 8
 theme_override_font_sizes/font_size = 12
 text = "Température"
 
 [node name="TempValue" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/TempSection/TempHeader"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 16
 text = "24.0 °C"
 horizontal_alignment = 2
 
 [node name="TemperatureGraph" type="Control" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/TempSection"]
-custom_minimum_size = Vector2(336, 95)
+custom_minimum_size = Vector2(332, 92)
 layout_mode = 2
 script = ExtResource("3_graph")
 min_value = 15.0
@@ -150,7 +150,7 @@ ref_values = PackedFloat32Array(20, 40)
 
 [node name="RadSection" type="VBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
 layout_mode = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 5
 
 [node name="RadHeader" type="HBoxContainer" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/RadSection"]
 layout_mode = 2
@@ -158,17 +158,18 @@ layout_mode = 2
 [node name="RadTitle" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/RadSection/RadHeader"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 8
 theme_override_font_sizes/font_size = 12
 text = "Rayonnement EM"
 
 [node name="RadValue" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/RadSection/RadHeader"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 16
 text = "2.0 µT"
 horizontal_alignment = 2
 
 [node name="RadiationGraph" type="Control" parent="Root/TopRightAnchor/GraphPanel/Margin/Content/RadSection"]
-custom_minimum_size = Vector2(336, 95)
+custom_minimum_size = Vector2(332, 92)
 layout_mode = 2
 script = ExtResource("3_graph")
 min_value = 0.0
@@ -181,13 +182,16 @@ ref_values = PackedFloat32Array(20, 50)
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
-text = "Seuil critique dépassé — Activation automatique du refroidissement et du blindage EM"
+text = "Seuil critique dépassé — Refroidissement et blindage EM actifs"
 autowrap_mode = 3
+
+[node name="Divider2" type="HSeparator" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
+layout_mode = 2
 
 [node name="LogsTitle" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
-text = "Journal d'événements"
+text = "Journal"
 
 [node name="LogsLabel" type="Label" parent="Root/TopRightAnchor/GraphPanel/Margin/Content"]
 layout_mode = 2
@@ -200,5 +204,5 @@ custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "Simuler un dépassement"
