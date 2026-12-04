@@ -15,6 +15,8 @@ node server.js          # http://localhost:3000
 - `GET /` : le jeu (si l'export Web est dans `serveur/public/`) pour un navigateur, accueil texte pour curl.
 - `GET /oeuvres` et `GET /oeuvre/<id>` : les inventions du musée en texte, lues dans `../json/innovations.json`.
 
+- Version terminal complète (fichier `curl.js`) : `/aide`, `/visite`, `/salle/A4`, `/casino`, `/produit/velo`, `/scanner/direct` (avec `curl -N`), `/api/capteur`. Ajouter `?brut` pour retirer les couleurs. Détails dans `../DEFI_CURL.md`.
+
 Les scores sont gardés dans `scores.json` (créé automatiquement).
 
 ## Mettre en ligne

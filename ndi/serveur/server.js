@@ -10,6 +10,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { routeCurl, scannerDirect, jsonCapteur } = require("./curl.js");
 
 const PORT = process.env.PORT || 3010;
 const FICHIER_SCORES = process.env.FICHIER_SCORES || path.join(__dirname, "scores.json");
@@ -93,15 +94,16 @@ function txtAccueil() {
   t += ligne();
   t += couper("Un musée en 3D où chaque salle présente les inventions des vingt prochaines années : salle du temps, trous blancs, sphère de Dyson, chaussettes jumelles...");
   t += couper("La nuit, les inventions se dérèglent : le mode « Nuit au musée » vous donne 3 minutes pour franchir un maximum de portes piégées.");
-  t += couper("Ici, vous pouvez parcourir les œuvres et le classement depuis votre terminal.");
+  t += couper("Ici, tout le musée se visite depuis votre terminal : les salles, les œuvres, le casino, les produits et le scanner connecté.");
   t += ligne();
   t += A.g + "  COMMANDES\n" + A.r;
   const cmd = [
+    ["curl -sL URL/visite", "visiter le musée salle par salle (plan ASCII)"],
+    ["curl -sL URL/casino", "blackjack contre NOVA, l'IA croupière"],
+    ["curl -sN URL/scanner/direct", "le ChronoScan-46 (jumeau numérique) en direct"],
+    ["curl -sL URL/aide", "toutes les commandes (et le mode ?brut sans couleurs)"],
     ["curl -sL URL/oeuvres", "toutes les inventions, par année"],
-    ["curl -sL URL/oeuvre/chat_tartine", "la fiche d'une œuvre"],
     ["curl -sL URL/classement", "les classements de la Nuit au musée"],
-    ["curl -sL URL/classement/temps", "un classement précis (score, portes, temps, clics, secrets)"],
-    ["curl -sL -d \"pseudo=Moi&score=42\" URL/api/scores", "inscrire un score"],
   ];
   for (const [c, d] of cmd) t += "  " + A.cy + c + A.r + "\n      " + A.d + d + A.r + "\n";
   t += ligne();
@@ -183,7 +185,9 @@ function envoyer(res, code, corps, type) {
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Cache-Control": "no-store" });
   res.end(corps);
 }
-const texte = (res, t, url) => envoyer(res, 200, t.replaceAll("URL", url), "text/plain; charset=utf-8");
+// ?brut : sans couleurs ANSI (accessibilité, terminaux sans couleurs, redirection vers un fichier)
+const finition = (t, url, brut) => { t = t.replaceAll("URL", url); return brut ? t.replace(/\x1b\[[0-9;]*[A-Za-z]/g, "") : t; };
+const texte = (res, t, url) => envoyer(res, 200, finition(t, url, res.brut), "text/plain; charset=utf-8");
 const json = (res, o, code = 200) => envoyer(res, code, JSON.stringify(o), "application/json; charset=utf-8");
 
 function lireCorps(req) {
@@ -208,6 +212,7 @@ http.createServer(async (req, res) => {
   const u = new URL(req.url, "http://x");
   const base = `${req.headers["x-forwarded-proto"] || "http"}://${req.headers.host}`;
   const p = decodeURIComponent(u.pathname);
+  res.brut = u.searchParams.has("brut");
   try {
     if (req.method === "OPTIONS") return envoyer(res, 204, "", "text/plain");
     // ---- API du jeu
@@ -228,6 +233,14 @@ http.createServer(async (req, res) => {
     // ---- œuvres (terminal)
     if (p === "/oeuvres") return estTerminal(req) ? texte(res, txtOeuvres(), base) : json(res, oeuvres());
     if (p.startsWith("/oeuvre/")) return texte(res, txtOeuvre(p.split("/")[2]), base);
+    // ---- version terminal : visite, casino, produits, ChronoScan
+    if (p === "/api/capteur") return json(res, jsonCapteur(u.searchParams));
+    if (p === "/scanner/direct") {
+      res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no", "Access-Control-Allow-Origin": "*" });
+      return scannerDirect(res, (t) => finition(t, base, res.brut), res.brut);
+    }
+    const page = routeCurl(p, u.searchParams);
+    if (page !== null) return texte(res, page, base);
     // ---- accueil
     if (p === "/" && estTerminal(req)) return texte(res, txtAccueil(), base);
     if (p === "/" ? (fichierStatique(res, "index.html") || fichierStatique(res, "project.html")) : fichierStatique(res, p)) return;

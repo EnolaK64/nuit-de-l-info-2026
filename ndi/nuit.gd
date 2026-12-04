@@ -781,3 +781,4 @@ func _bouton(t: String) -> Button:
 	b.add_theme_stylebox_override("pressed", survol)
 	b.add_theme_stylebox_override("focus", focus)
 	return b
+

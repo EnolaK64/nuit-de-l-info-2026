@@ -4,7 +4,7 @@
 
 [node name="ScannerIntroPopup" type="AcceptDialog"]
 title = "ChronoScan-46"
-size = Vector2i(500, 330)
+size = Vector2i(520, 470)
 visible = false
 min_size = Vector2i(460, 280)
 ok_button_text = "Commencer"
@@ -18,6 +18,15 @@ Mesures en direct (calibrage scanner médical) :
 • Distance (m) — affichée uniquement lorsque vous visez une œuvre
 • Température (°C) — repos 23 °C, critique ≥ 43 °C (IEC 60601-2-37)
 • Rayonnement EM (µT) — repos 0,5 µT, critique ≥ 100 µT (ICNIRP / UE)
+
+Capteurs avancés (panneau ▸ Capteurs avancés) :
+• Batterie (%) — chaque scan consomme, recharge par induction au repos
+• Ventilateur (tr/min) — asservi à la température
+• Humidité ambiante (%HR) — plage de conservation 40–60 %
+• Éclairement de l'œuvre visée (lx) — conservation ≤ 200 lx
+• Liaison radio (dBm) — vers la borne centrale, brouillée au casino
+• Dérive d'horloge (ms) — anomalie dans la salle du temps
+Le bouton « Exporter les mesures » enregistre un instantané JSON.
 
 Lors d'un scan (E ou clic), température et rayonnement montent puis redescendent lentement au repos. Cliquez sur l'indicateur en haut à droite (ou appuyez sur T) pour ouvrir le panneau et simuler un dépassement de seuil."
 dialog_autowrap = true
