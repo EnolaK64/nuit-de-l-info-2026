@@ -20,12 +20,12 @@ Jeu : _à compléter_ — Serveur / version curl : _à compléter_
 ## Défis
 | Défi | Fichier |
 |---|---|
-| Sujet national : le musée | ce README |
-| CGI : « All in sur l'expérience utilisateur » | [DEFI_CGI.md](DEFI_CGI.md) |
-| Decathlon : fiche produit caméléon | [DEFI_DECATHLON.md](DEFI_DECATHLON.md) |
-| Lasergame Evolution : portes, murs destructibles, scores | [DEFI_LASERGAME.md](DEFI_LASERGAME.md) |
-| myDiL / EPSI : jumeau numérique IoT | [DEFI_IOT.md](DEFI_IOT.md) |
-| Othila : « curl-moi ça » | [DEFI_CURL.md](DEFI_CURL.md) |
+| Sujet national : le musée |
+| CGI : « All in sur l'expérience utilisateur » |
+| Decathlon : fiche produit caméléon |
+| Lasergame Evolution : portes, murs destructibles, scores |
+| myDiL / EPSI : jumeau numérique IoT |
+| Othila : « curl-moi ça » |
 
 ## Organisation du projet
 - `musee.tscn` : la scène principale (salles, tableaux, casino, portails, salle du temps)
