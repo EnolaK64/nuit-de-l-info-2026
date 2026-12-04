@@ -4,6 +4,55 @@
 
 [ext_resource type="PackedScene" path="res://velo.tscn" id="2_velo"]
 
+[ext_resource type="Texture2D" path="res://tableaux/tableau_manifestation.png" id="3_manif"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_fix_my_life.png" id="4_fix"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_salle_info.png" id="5_salle"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_portrait.png" id="6_portrait"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_rsa.png" id="7_rsa"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_machine_memoire.png" id="8_machine"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_roue.png" id="9_roue"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_wifi.png" id="10_wifi"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_voiture.png" id="11_voiture"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_pc.png" id="12_pc"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_cle.png" id="13_cle"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_musee_texte.png" id="14_texte"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_cerveau.png" id="15_cerveau"]
+
+[ext_resource type="Script" path="res://interrupteur.gd" id="16_inter"]
+
+[sub_resource type="BoxShape3D" id="ShapeLevier"]
+size = Vector3(0.6, 0.9, 0.45)
+
+[sub_resource type="BoxMesh" id="MeshPlaque"]
+size = Vector3(0.45, 0.7, 0.05)
+
+[sub_resource type="CylinderMesh" id="MeshTige"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.35
+
+[sub_resource type="SphereMesh" id="MeshPommeau"]
+radius = 0.06
+height = 0.12
+
+[sub_resource type="BoxMesh" id="MeshPorteSecrete"]
+size = Vector3(0.45, 3, 2.05)
+
+[sub_resource type="BoxShape3D" id="ShapePorteSecrete"]
+size = Vector3(0.45, 3, 2.05)
+
 [sub_resource type="Environment" id="Environment_musee"]
 background_mode = 1
 background_color = Color(0.02, 0.02, 0.03, 1)
@@ -451,3 +500,237 @@ transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.82, 1.7)
 radius = 0.025
 height = 5.6
 material = SubResource("MatVelours")
+
+[node name="Tableaux" type="Node3D" parent="." unique_id=454226307]
+
+[node name="TableauManifestation" type="Sprite3D" parent="Tableaux" unique_id=997634528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.6, 0.27)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("3_manif")
+
+[node name="ProjecteurManifestation" type="SpotLight3D" parent="Tableaux" unique_id=1581263196]
+transform = Transform3D(1, 0, -0, -0, 0.60066, 0.79951, 0, -0.79951, 0.60066, -15, 6.5, 3.2)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauFixMyLife" type="Sprite3D" parent="Tableaux" unique_id=997712761]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.73, 2.6, 5)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("4_fix")
+
+[node name="ProjecteurFixMyLife" type="SpotLight3D" parent="Tableaux" unique_id=1463651995]
+transform = Transform3D(-0, -0.79951, 0.60066, 0, 0.60066, 0.79951, -1, 0, -0, -16.8, 6.5, 5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauSalleInfo" type="Sprite3D" parent="Tableaux" unique_id=1324770972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.6, 0.27)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("5_salle")
+
+[node name="ProjecteurSalleInfo" type="SpotLight3D" parent="Tableaux" unique_id=459174702]
+transform = Transform3D(1, 0, -0, -0, 0.60066, 0.79951, 0, -0.79951, 0.60066, -5, 6.5, 3.2)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauPortrait" type="Sprite3D" parent="Tableaux" unique_id=1457710030]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 2.6, 9.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("6_portrait")
+
+[node name="ProjecteurPortrait" type="SpotLight3D" parent="Tableaux" unique_id=600831200]
+transform = Transform3D(-1, 0, -0, 0, 0.60066, 0.79951, 0, 0.79951, -0.60066, -5, 6.5, 6.8)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauRSA" type="Sprite3D" parent="Tableaux" unique_id=977324116]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.73, 2.6, 5)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("7_rsa")
+
+[node name="ProjecteurRSA" type="SpotLight3D" parent="Tableaux" unique_id=1216735496]
+transform = Transform3D(-0, 0.79951, -0.60066, 0, 0.60066, 0.79951, 1, 0, -0, 6.8, 6.5, 5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauMachineMemoire" type="Sprite3D" parent="Tableaux" unique_id=1263876028]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 2.6, 9.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("8_machine")
+
+[node name="ProjecteurMachineMemoire" type="SpotLight3D" parent="Tableaux" unique_id=1606705061]
+transform = Transform3D(-1, 0, -0, 0, 0.60066, 0.79951, 0, 0.79951, -0.60066, 5, 6.5, 6.8)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="ProjecteurRoue" type="SpotLight3D" parent="Tableaux" unique_id=521436760]
+transform = Transform3D(-0, 0.86055, -0.50937, 0, 0.50937, 0.86055, 1, 0, -0, 6.8, 6.5, -5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauWifi" type="Sprite3D" parent="Tableaux" unique_id=252061010]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.73, 2.6, -5)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("10_wifi")
+
+[node name="ProjecteurWifi" type="SpotLight3D" parent="Tableaux" unique_id=769985799]
+transform = Transform3D(-0, -0.79951, 0.60066, 0, 0.60066, 0.79951, -1, 0, -0, -6.8, 6.5, -5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauVoiture" type="Sprite3D" parent="Tableaux" unique_id=1033270080]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 2.6, -0.27)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("11_voiture")
+
+[node name="ProjecteurVoiture" type="SpotLight3D" parent="Tableaux" unique_id=628817346]
+transform = Transform3D(-1, 0, -0, 0, 0.60066, 0.79951, 0, 0.79951, -0.60066, -5, 6.5, -3.2)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauPC" type="Sprite3D" parent="Tableaux" unique_id=1816087198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.6, -19.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("12_pc")
+
+[node name="ProjecteurPC" type="SpotLight3D" parent="Tableaux" unique_id=642730241]
+transform = Transform3D(1, 0, -0, -0, 0.60066, 0.79951, 0, -0.79951, 0.60066, -5, 6.5, -16.8)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauCle" type="Sprite3D" parent="Tableaux" unique_id=799878127]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.27, 2.6, -15)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("13_cle")
+
+[node name="ProjecteurCle" type="SpotLight3D" parent="Tableaux" unique_id=523729283]
+transform = Transform3D(-0, 0.79951, -0.60066, 0, 0.60066, 0.79951, 1, 0, -0, -3.2, 6.5, -15)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauMuseeTexte" type="Sprite3D" parent="Tableaux" unique_id=953600858]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.73, 2.6, -15)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("14_texte")
+
+[node name="ProjecteurMuseeTexte" type="SpotLight3D" parent="Tableaux" unique_id=506973007]
+transform = Transform3D(-0, -0.79951, 0.60066, 0, 0.60066, 0.79951, -1, 0, -0, -16.8, 6.5, -15)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauCerveau" type="Sprite3D" parent="Tableaux" unique_id=814699869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.6, -19.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("15_cerveau")
+
+[node name="ProjecteurCerveau" type="SpotLight3D" parent="Tableaux" unique_id=497243307]
+transform = Transform3D(1, 0, -0, -0, 0.60066, 0.79951, 0, -0.79951, 0.60066, -15, 6.5, -16.8)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="PorteTableau" type="AnimatableBody3D" parent="." unique_id=212449971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 0, -6.5)
+
+[node name="TableauRoue" type="Sprite3D" parent="PorteTableau" unique_id=294003352]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.03, 1.55, 1.5)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("9_roue")
+
+[node name="Panneau" type="MeshInstance3D" parent="PorteTableau" unique_id=674832345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.5, 1.5)
+mesh = SubResource("MeshPorteSecrete")
+
+[node name="Collision" type="CollisionShape3D" parent="PorteTableau" unique_id=287231959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.5, 1.5)
+shape = SubResource("ShapePorteSecrete")
+
+[node name="Interrupteur" type="StaticBody3D" parent="." unique_id=1751321278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.4, -9.72)
+script = ExtResource("16_inter")
+porte = NodePath("../PorteTableau")
+
+[node name="Plaque" type="MeshInstance3D" parent="Interrupteur" unique_id=974545027]
+mesh = SubResource("MeshPlaque")
+surface_material_override/0 = SubResource("MatLaiton")
+
+[node name="Levier" type="Node3D" parent="Interrupteur" unique_id=672419961]
+transform = Transform3D(1, 0, 0, 0, 0.87758, -0.47943, 0, 0.47943, 0.87758, 0, 0, 0.04)
+
+[node name="Tige" type="MeshInstance3D" parent="Interrupteur/Levier" unique_id=331284485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+mesh = SubResource("MeshTige")
+surface_material_override/0 = SubResource("MatSocleSombre")
+
+[node name="Pommeau" type="MeshInstance3D" parent="Interrupteur/Levier" unique_id=1900672586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("MeshPommeau")
+surface_material_override/0 = SubResource("MatVelours")
+
+[node name="Collision" type="CollisionShape3D" parent="Interrupteur" unique_id=1978673991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+shape = SubResource("ShapeLevier")
