@@ -389,6 +389,10 @@ inner_radius = 0.86
 outer_radius = 0.94
 rings = 48
 ring_segments = 10
+[sub_resource type="StandardMaterial3D" id="MatSocleSombre"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+metallic = 0.1
+roughness = 0.25
 
 [sub_resource type="TorusMesh" id="STor_1600_1660"]
 inner_radius = 1.6
@@ -905,6 +909,7 @@ light_color = Color(1, 0.95, 0.7, 1)
 light_energy = 2.5
 shadow_enabled = true
 omni_range = 11.0
+
 
 [node name="Joueur" type="CharacterBody3D" parent="." unique_id=513290198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, 18)
