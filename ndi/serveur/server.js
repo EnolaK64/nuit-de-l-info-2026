@@ -11,7 +11,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3010;
 const FICHIER_SCORES = process.env.FICHIER_SCORES || path.join(__dirname, "scores.json");
 const DOSSIER_JEU = path.join(__dirname, "public");
 const FICHIER_OEUVRES = [path.join(__dirname, "innovations.json"), path.join(__dirname, "..", "json", "innovations.json")]
