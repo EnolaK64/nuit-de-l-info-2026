@@ -18,8 +18,8 @@ Jeu : _à compléter_ — Serveur / version curl : _à compléter_
 | Échap / F11 | Libérer la souris / plein écran |
 
 ## Défis
-| Défi | Fichier |
-|---|---|
+| Défi |
+|---|
 | Sujet national : le musée |
 | CGI : « All in sur l'expérience utilisateur » |
 | Decathlon : fiche produit caméléon |
