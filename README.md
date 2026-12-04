@@ -1,47 +1,47 @@
-# 🏛️ Musée 3D : Le Labyrinthe des Œuvres
+# Musée des inventions 2026 – 2046
 
-Un jeu d'exploration et d'aventure en 3D développé avec **Godot Engine** et jouable directement dans le navigateur (Export Web / HTML5). Incarnez un visiteur piégé dans un immense musée labyrinthique, explorez les galeries, scannez des œuvres d'art et relevez des mini-jeux pour déverrouiller la sortie.
+Nuit de l'Info 2026. Un musée en 3D, façon Doom, fait avec **Godot 4**. On s'y promène dans 16 salles thématiques qui exposent les inventions des vingt prochaines années : salle du temps, trous blancs, sphère de Dyson, chat-tartine, chaussettes jumelles… Il y a aussi un casino caché, un mode chrono « Nuit au musée » et un pistolet-scanner connecté.
 
----
+Jeu : _à compléter_ — Serveur / version curl : _à compléter_
 
-## 🎮 Concept du Jeu
+## Commandes
+| Touche | Action |
+|---|---|
+| Souris | Regarder autour |
+| Z Q S D / flèches | Se déplacer |
+| E ou clic gauche | Scanner une œuvre (+1 jeton), utiliser un objet |
+| T | Panneau du ChronoScan (jumeau numérique) |
+| U / F | Atelier du pistolet (20 jetons) / tirer sur les murs fissurés |
+| H | Aide de la Nuit au musée |
+| P | Pause |
+| M | Couper le son |
+| Échap / F11 | Libérer la souris / plein écran |
 
-Le joueur contrôle un personnage en 3D (vue à la troisième ou première personne) au cœur d'un musée aux couloirs sinueux.
-- **Exploration :** Parcourez différentes ailes thématiques (Renaissance, Art Moderne, Antiquité, etc.) dans un labyrinthe complexe.
-- **Scan d'œuvres :** Approchez-vous des tableaux et sculptures, puis activez votre scanner pour analyser leur authenticité, afficher leur fiche historique et débloquer des mécanismes.
-- **Mini-jeux intégrés :** Certaines œuvres sont corrompues ou verrouillées ! Scannez-les pour lancer des mini-jeux en 2D/UI (puzzles, jeu des erreurs, mémoire visuelle, restauration de toile) afin de valider l'œuvre et ouvrir de nouveaux passages.
+## Défis
+| Défi | Fichier |
+|---|---|
+| Sujet national : le musée | ce README |
+| CGI : « All in sur l'expérience utilisateur » | [DEFI_CGI.md](DEFI_CGI.md) |
+| Decathlon : fiche produit caméléon | [DEFI_DECATHLON.md](DEFI_DECATHLON.md) |
+| Lasergame Evolution : portes, murs destructibles, scores | [DEFI_LASERGAME.md](DEFI_LASERGAME.md) |
+| myDiL / EPSI : jumeau numérique IoT | [DEFI_IOT.md](DEFI_IOT.md) |
+| Othila : « curl-moi ça » | [DEFI_CURL.md](DEFI_CURL.md) |
 
----
+## Organisation du projet
+- `musee.tscn` : la scène principale (salles, tableaux, casino, portails, salle du temps)
+- `joueur.gd`, `visite.gd`, `fin.gd`, `pause.gd` : le joueur, les jetons, l'écran de fin, la pause
+- `casino.gd` : le blackjack contre l'IA NOVA
+- `fiche_produit.gd`, `produit_objet.gd`, `json/velo.json`, `json/chaussettes.json` : les fiches Decathlon
+- `nuit.gd`, `pistolet.gd`, `mur_fragile.gd`, `sons.gd` : le mode Nuit au musée, le pistolet et le son
+- `scanner/` : le scanner d'œuvres et le jumeau numérique ChronoScan-46
+- `json/innovations.json` : les fiches des inventions
+- `tableaux/`, `sons/` : les images en pixel art et les sons, créés par l'équipe (libres de droits)
+- `serveur/` : classement en ligne et version terminal (Node.js, sans dépendance)
 
-## ✨ Fonctionnalités Principales
+## Lancer
+- **Jeu** : ouvrir le dossier dans Godot 4.7, puis F5.
+- **Serveur** : `cd serveur && node server.js`, puis `curl -sL localhost:3000`.
+- **Version Web** : Projet → Exporter → Web vers `serveur/public/`.
 
-- **Rendu 3D immersif :** Gestion de l'éclairage dynamique, des ombres, des matériaux PBR et de l'ambiance sonore spatialisée sous Godot.
-- **Contrôleur de personnage fluide :** Déplacements basés sur `CharacterBody3D`, gestion des collisions et caméra dynamique (`SpringArm3D`).
-- **Système de Scan :** Détection par `RayCast3D` ou `Area3D`, accompagnée d'un shader de balayage et d'une interface dédiée (HUD).
-- **Collection de Mini-jeux (scènes 2D superposées) :**
-  - 🧩 *Restauration :* Reconstituez un tableau fragmenté.
-  - 🔍 *Jeu des erreurs :* Repérez les anomalies sur une œuvre falsifiée.
-  - 🧠 *Mémoire visuelle :* Reproduisez la palette de couleurs ou les motifs d'une toile.
-- **Catalogue / Inventaire :** Suivez votre progression et consultez les fiches des œuvres déjà scannées.
-
----
-
-## 🛠️ Technologies Utilisées
-
-* **Moteur de jeu :** [Godot Engine 4.x](https://godotengine.org/) (Renderer *Compatibility* optimisé pour le Web)
-* **Langage :** GDScript
-* **Modélisation 3D :** Blender (importation au format `.glb` / `.gltf`)
-* **Cible de déploiement :** Web (HTML5 / WebAssembly / WebGL 2.0)
-
----
-
-## 🚀 Installation et Lancement
-
-### Prérequis
-- [Godot Engine 4.x](https://godotengine.org/download) (Version Standard)
-- Les **Export Templates** de Godot installés (si vous souhaitez compiler la version Web)
-
-### Lancer le projet en local (Éditeur)
-1. **Cloner le dépôt :**
-   ```bash
-   git clone https://github.com/EnolaK64/nuit-de-l-info-2026
+## Licence
+Code et contenus sous licence libre (MIT pour le code, CC BY-SA pour les images et les sons).
