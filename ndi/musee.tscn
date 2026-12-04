@@ -4,9 +4,9 @@
 
 [ext_resource type="PackedScene" path="res://velo.tscn" id="2_velo"]
 
-[ext_resource type="Texture2D" path="res://tableaux/tableau_manifestation.png" id="3_manif"]
+[ext_resource type="Texture2D" path="res://tableaux/tableau_salle_du_temps.png" id="3_manif"]
 
-[ext_resource type="Texture2D" path="res://tableaux/tableau_fix_my_life.png" id="4_fix"]
+[ext_resource type="Texture2D" path="res://tableaux/tableau_trou_blanc.png" id="4_fix"]
 
 [ext_resource type="Texture2D" path="res://tableaux/tableau_salle_info.png" id="5_salle"]
 
@@ -33,6 +33,188 @@
 [ext_resource type="Script" path="res://visite.gd" id="18_visite"]
 
 [ext_resource type="Script" path="res://casino.gd" id="19_casino"]
+
+[ext_resource type="Texture2D" path="res://tableaux/tableau_chat_tartine.png" id="20_chat"]
+
+[ext_resource type="Script" path="res://rotation.gd" id="21_rotation"]
+
+[ext_resource type="Script" path="res://tunnel.gd" id="22_tunnel"]
+
+[sub_resource type="Shader" id="ShaderEspace"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled;
+
+uniform float densite = 2.5;
+varying vec3 wpos;
+
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+	vec2 p = (wpos.xz + wpos.y * vec2(1.3, 0.7)) * densite;
+	vec2 id = floor(p);
+	vec2 f = fract(p) - 0.5;
+	float h = hash(id);
+	float etoile = step(0.9, h) * smoothstep(0.2, 0.0, length(f));
+	float scintille = 0.6 + 0.4 * sin(TIME * 2.0 + h * 40.0);
+	vec3 fond = mix(vec3(0.01, 0.0, 0.04), vec3(0.08, 0.02, 0.15), clamp(wpos.y / 7.0, 0.0, 1.0));
+	ALBEDO = fond + vec3(etoile * scintille);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="MatEspace"]
+render_priority = 0
+shader = SubResource("ShaderEspace")
+
+[sub_resource type="StandardMaterial3D" id="MatSolEspace"]
+albedo_color = Color(0.04, 0.03, 0.08, 1)
+metallic = 0.5
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="MatNoirAbsolu"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatDisqueOrange"]
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatHaloOrange"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.1, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="MatBlanc"]
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatDisqueBleu"]
+shading_mode = 0
+albedo_color = Color(0.7, 0.85, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatHaloBlanc"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="MatTunnel"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.75, 0.4, 1, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="MatCadran"]
+shading_mode = 0
+albedo_color = Color(0.9, 0.87, 0.78, 1)
+
+[sub_resource type="PlaneMesh" id="SPlafond"]
+size = Vector2(9.5, 9.5)
+
+[sub_resource type="CylinderShape3D" id="ShapeSocleTemps"]
+radius = 1.1
+height = 0.6
+
+[sub_resource type="BoxMesh" id="SBox_9500_7000_10"]
+size = Vector3(9.5, 7, 0.01)
+
+[sub_resource type="BoxMesh" id="SBox_10_7000_9500"]
+size = Vector3(0.01, 7, 9.5)
+
+[sub_resource type="BoxMesh" id="SBox_3750_7000_10"]
+size = Vector3(3.75, 7, 0.01)
+
+[sub_resource type="BoxMesh" id="SBox_2000_4000_10"]
+size = Vector3(2, 4, 0.01)
+
+[sub_resource type="BoxMesh" id="SBox_10_7000_3750"]
+size = Vector3(0.01, 7, 3.75)
+
+[sub_resource type="BoxMesh" id="SBox_10_4000_2000"]
+size = Vector3(0.01, 4, 2)
+
+[sub_resource type="BoxMesh" id="SBox_9500_10_9500"]
+size = Vector3(9.5, 0.01, 9.5)
+
+[sub_resource type="CylinderMesh" id="SCyl_900_1100_600"]
+top_radius = 0.9
+bottom_radius = 1.1
+height = 0.6
+radial_segments = 32
+
+[sub_resource type="TorusMesh" id="STor_860_940"]
+inner_radius = 0.86
+outer_radius = 0.94
+rings = 48
+ring_segments = 10
+
+[sub_resource type="TorusMesh" id="STor_1600_1660"]
+inner_radius = 1.6
+outer_radius = 1.66
+rings = 64
+ring_segments = 10
+
+[sub_resource type="SphereMesh" id="SSph_300"]
+radius = 0.3
+height = 0.6
+
+[sub_resource type="TorusMesh" id="STor_400_800"]
+inner_radius = 0.4
+outer_radius = 0.8
+rings = 48
+ring_segments = 10
+
+[sub_resource type="SphereMesh" id="SSph_550"]
+radius = 0.55
+height = 1.1
+
+[sub_resource type="SphereMesh" id="SSph_250"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="TorusMesh" id="STor_350_650"]
+inner_radius = 0.35
+outer_radius = 0.65
+rings = 48
+ring_segments = 10
+
+[sub_resource type="SphereMesh" id="SSph_500"]
+radius = 0.5
+height = 1.0
+
+[sub_resource type="TorusMesh" id="STor_100_130"]
+inner_radius = 0.1
+outer_radius = 0.13
+rings = 24
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="SCyl_800_800_40"]
+top_radius = 0.8
+bottom_radius = 0.8
+height = 0.04
+radial_segments = 48
+
+[sub_resource type="TorusMesh" id="STor_780_860"]
+inner_radius = 0.78
+outer_radius = 0.86
+rings = 48
+ring_segments = 10
+
+[sub_resource type="BoxMesh" id="SBox_40_120_20"]
+size = Vector3(0.04, 0.12, 0.02)
+
+[sub_resource type="BoxMesh" id="SBox_60_400_20"]
+size = Vector3(0.06, 0.4, 0.02)
+
+[sub_resource type="BoxMesh" id="SBox_40_620_20"]
+size = Vector3(0.04, 0.62, 0.02)
+
+[sub_resource type="SphereMesh" id="SSph_50"]
+radius = 0.05
+height = 0.1
 
 [sub_resource type="BoxMesh" id="CBox_3500_40_20"]
 size = Vector3(3.5, 0.04, 0.02)
@@ -603,8 +785,8 @@ omni_range = 11
 
 [node name="Lumiere9" type="OmniLight3D" parent="Lumieres" unique_id=224551738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.5, 5)
-light_color = Color(1, 0.85, 0.65, 1)
-light_energy = 2.5
+light_color = Color(0.4, 0.45, 1, 1)
+light_energy = 0.8
 shadow_enabled = true
 omni_range = 11
 
@@ -669,14 +851,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 
 [node name="Tableaux" type="Node3D" parent="." unique_id=454226307]
 
-[node name="TableauManifestation" type="Sprite3D" parent="Tableaux" unique_id=997634528]
+[node name="TableauSalleDuTemps" type="Sprite3D" parent="Tableaux" unique_id=997634528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.6, 0.27)
 pixel_size = 0.00375
 shaded = true
 texture_filter = 2
 texture = ExtResource("3_manif")
 
-[node name="ProjecteurManifestation" type="SpotLight3D" parent="Tableaux" unique_id=1581263196]
+[node name="ProjecteurSalleDuTemps" type="SpotLight3D" parent="Tableaux" unique_id=1581263196]
 transform = Transform3D(1, 0, -0, -0, 0.60066, 0.79951, 0, -0.79951, 0.60066, -15, 6.5, 3.2)
 light_color = Color(1, 0.95, 0.85, 1)
 light_energy = 4.0
@@ -684,14 +866,14 @@ shadow_enabled = true
 spot_range = 8.0
 spot_angle = 25.0
 
-[node name="TableauFixMyLife" type="Sprite3D" parent="Tableaux" unique_id=997712761]
+[node name="TableauTrouBlanc" type="Sprite3D" parent="Tableaux" unique_id=997712761]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.73, 2.6, 5)
 pixel_size = 0.00375
 shaded = true
 texture_filter = 2
 texture = ExtResource("4_fix")
 
-[node name="ProjecteurFixMyLife" type="SpotLight3D" parent="Tableaux" unique_id=1463651995]
+[node name="ProjecteurTrouBlanc" type="SpotLight3D" parent="Tableaux" unique_id=1463651995]
 transform = Transform3D(-0, -0.79951, 0.60066, 0, 0.60066, 0.79951, -1, 0, -0, -16.8, 6.5, 5)
 light_color = Color(1, 0.95, 0.85, 1)
 light_energy = 4.0
@@ -1326,3 +1508,289 @@ surface_material_override/0 = SubResource("MatNeonRose")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.72, 4.2, 3.325)
 mesh = SubResource("CBox_20_40_2750")
 surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="TableauChatTartine" type="Sprite3D" parent="Tableaux" unique_id=332643717]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -10.27, 2.6, 15)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("20_chat")
+
+[node name="ProjecteurChatTartine" type="SpotLight3D" parent="Tableaux" unique_id=1096544189]
+transform = Transform3D(-0, 0.8291, -0.55911, 0, 0.55911, 0.8291, 1, 0, -0, -12.9, 6.5, 15)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="SalleTemps" type="Node3D" parent="." unique_id=1646385522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="MurNord" type="MeshInstance3D" parent="SalleTemps" unique_id=1160515016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3.5, 0.255)
+mesh = SubResource("SBox_9500_7000_10")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurOuest" type="MeshInstance3D" parent="SalleTemps" unique_id=1139041479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.745, 3.5, 5)
+mesh = SubResource("SBox_10_7000_9500")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurSudG" type="MeshInstance3D" parent="SalleTemps" unique_id=478808519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.875, 3.5, 9.745)
+mesh = SubResource("SBox_3750_7000_10")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurSudD" type="MeshInstance3D" parent="SalleTemps" unique_id=1698268758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.125, 3.5, 9.745)
+mesh = SubResource("SBox_3750_7000_10")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurSudHaut" type="MeshInstance3D" parent="SalleTemps" unique_id=469642284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, 9.745)
+mesh = SubResource("SBox_2000_4000_10")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurEstG" type="MeshInstance3D" parent="SalleTemps" unique_id=1593342525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.255, 3.5, 2.125)
+mesh = SubResource("SBox_10_7000_3750")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurEstD" type="MeshInstance3D" parent="SalleTemps" unique_id=1924474652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.255, 3.5, 7.875)
+mesh = SubResource("SBox_10_7000_3750")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurEstHaut" type="MeshInstance3D" parent="SalleTemps" unique_id=977855310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.255, 5, 5)
+mesh = SubResource("SBox_10_4000_2000")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="Plafond" type="MeshInstance3D" parent="SalleTemps" unique_id=1217250806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.99, 5)
+mesh = SubResource("SPlafond")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="Sol" type="MeshInstance3D" parent="SalleTemps" unique_id=1733357415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.005, 5)
+mesh = SubResource("SBox_9500_10_9500")
+surface_material_override/0 = SubResource("MatSolEspace")
+
+[node name="PortailInterspatial" type="StaticBody3D" parent="SalleTemps" unique_id=1238799394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.3, 0, 5.4)
+
+[node name="Collision" type="CollisionShape3D" parent="SalleTemps/PortailInterspatial" unique_id=394268386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("ShapeSocleTemps")
+
+[node name="Socle" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial" unique_id=718807803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("SCyl_900_1100_600")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="AnneauSocle" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial" unique_id=784038658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+mesh = SubResource("STor_860_940")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="AnneauSol" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial" unique_id=1649942162]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("STor_1600_1660")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="TrouNoir" type="Node3D" parent="SalleTemps/PortailInterspatial" unique_id=1239797181]
+transform = Transform3D(0.93937, -0.3429, 0, 0.3429, 0.93937, 0, 0, 0, 1, -0.9, 1.5, 0)
+
+[node name="Horizon" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouNoir" unique_id=958195399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SSph_300")
+surface_material_override/0 = SubResource("MatNoirAbsolu")
+
+[node name="Disque" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouNoir" unique_id=1836694428]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("STor_400_800")
+surface_material_override/0 = SubResource("MatDisqueOrange")
+script = ExtResource("21_rotation")
+axe = Vector3(0, 1, 0)
+vitesse = 1.5
+
+[node name="Halo" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouNoir" unique_id=1104351565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SSph_550")
+surface_material_override/0 = SubResource("MatHaloOrange")
+
+[node name="Lueur" type="OmniLight3D" parent="SalleTemps/PortailInterspatial/TrouNoir" unique_id=954374992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 1.2
+omni_range = 3.0
+
+[node name="TrouBlanc" type="Node3D" parent="SalleTemps/PortailInterspatial" unique_id=1862604175]
+transform = Transform3D(0.93937, 0.3429, 0, -0.3429, 0.93937, 0, 0, 0, 1, 0.9, 1.5, 0)
+
+[node name="Coeur" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouBlanc" unique_id=1169795838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SSph_250")
+surface_material_override/0 = SubResource("MatBlanc")
+
+[node name="Disque" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouBlanc" unique_id=1241568695]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("STor_350_650")
+surface_material_override/0 = SubResource("MatDisqueBleu")
+script = ExtResource("21_rotation")
+axe = Vector3(0, 1, 0)
+vitesse = -1.5
+
+[node name="Halo" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouBlanc" unique_id=583760554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SSph_500")
+surface_material_override/0 = SubResource("MatHaloBlanc")
+
+[node name="Lueur" type="OmniLight3D" parent="SalleTemps/PortailInterspatial/TrouBlanc" unique_id=647421291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(0.85, 0.9, 1, 1)
+light_energy = 1.5
+omni_range = 4.0
+
+[node name="Tunnel" type="Node3D" parent="SalleTemps/PortailInterspatial" unique_id=1493595902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("22_tunnel")
+depart = Vector3(-0.9, 1.5, 0)
+arrivee = Vector3(0.9, 1.5, 0)
+hauteur = 0.7
+
+[node name="Anneau1" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=166465387]
+transform = Transform3D(0.44562, 0.89522, -0, -0.89522, 0.44562, 0, 0, 0, 1, -0.576, 1.70664, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau2" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=1199578187]
+transform = Transform3D(0.31496, 0.9491, -0, -0.9491, 0.31496, 0, 0, 0, 1, -0.384, 1.78628, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau3" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=314021998]
+transform = Transform3D(0.16369, 0.98651, -0, -0.98651, 0.16369, 0, 0, 0, 1, -0.192, 1.83407, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau4" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=1168599515]
+transform = Transform3D(0, 1, -0, -1, 0, 0, 0, 0, 1, -0, 1.85, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau5" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=496222867]
+transform = Transform3D(-0.16369, 0.98651, 0, -0.98651, -0.16369, 0, 0, 0, 1, 0.192, 1.83407, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau6" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=518416569]
+transform = Transform3D(-0.31496, 0.9491, 0, -0.9491, -0.31496, 0, 0, 0, 1, 0.384, 1.78628, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau7" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=170394400]
+transform = Transform3D(-0.44562, 0.89522, 0, -0.89522, -0.44562, 0, 0, 0, 1, 0.576, 1.70664, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="HorlogeAcceleree" type="Node3D" parent="SalleTemps" unique_id=1330006668]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -10.3, 5, 5)
+
+[node name="Cadran" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=612096612]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("SCyl_800_800_40")
+surface_material_override/0 = SubResource("MatCadran")
+
+[node name="Bord" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=142035076]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.01)
+mesh = SubResource("STor_780_860")
+surface_material_override/0 = SubResource("MatLaiton")
+
+[node name="Graduation1" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1861784468]
+transform = Transform3D(1, 0, 0, -0, 1, 0, 0, 0, 1, 0, 0.66, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation2" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1335204523]
+transform = Transform3D(0.86603, 0.5, 0, -0.5, 0.86603, 0, 0, 0, 1, 0.33, 0.57158, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation3" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=319371094]
+transform = Transform3D(0.5, 0.86603, 0, -0.86603, 0.5, 0, 0, 0, 1, 0.57158, 0.33, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation4" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1582578458]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.66, 0, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation5" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=944840927]
+transform = Transform3D(-0.5, 0.86603, 0, -0.86603, -0.5, 0, 0, 0, 1, 0.57158, -0.33, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation6" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=710391765]
+transform = Transform3D(-0.86603, 0.5, 0, -0.5, -0.86603, 0, 0, 0, 1, 0.33, -0.57158, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation7" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=644570899]
+transform = Transform3D(-1, 0, 0, -0, -1, 0, 0, 0, 1, 0, -0.66, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation8" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1286910463]
+transform = Transform3D(-0.86603, -0.5, 0, 0.5, -0.86603, 0, 0, 0, 1, -0.33, -0.57158, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation9" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1516340764]
+transform = Transform3D(-0.5, -0.86603, 0, 0.86603, -0.5, 0, 0, 0, 1, -0.57158, -0.33, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation10" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1968418366]
+transform = Transform3D(-0, -1, 0, 1, -0, 0, 0, 0, 1, -0.66, -0, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation11" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1725165684]
+transform = Transform3D(0.5, -0.86603, 0, 0.86603, 0.5, 0, 0, 0, 1, -0.57158, 0.33, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation12" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1750093406]
+transform = Transform3D(0.86603, -0.5, 0, 0.5, 0.86603, 0, 0, 0, 1, -0.33, 0.57158, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="AiguilleHeures" type="Node3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1314255098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+script = ExtResource("21_rotation")
+axe = Vector3(0, 0, 1)
+vitesse = -1.0
+
+[node name="Barre" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree/AiguilleHeures" unique_id=728044117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("SBox_60_400_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="AiguilleMinutes" type="Node3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1401173133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
+script = ExtResource("21_rotation")
+axe = Vector3(0, 0, 1)
+vitesse = -8.0
+
+[node name="Barre" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree/AiguilleMinutes" unique_id=256076167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+mesh = SubResource("SBox_40_620_20")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="Centre" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=257068724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09)
+mesh = SubResource("SSph_50")
+surface_material_override/0 = SubResource("MatLaiton")
