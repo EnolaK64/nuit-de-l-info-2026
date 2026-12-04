@@ -48,6 +48,8 @@
 [ext_resource type="Script" uid="uid://c2rg53g1e6y8t" path="res://mur_fragile.gd" id="46_fragile"]
 [ext_resource type="Texture2D" uid="uid://bc4g18ytaj6u8" path="res://tableaux/fissure.png" id="47_fissure"]
 
+[ext_resource type="Script" path="res://sons.gd" id="48_sons"]
+
 [sub_resource type="StandardMaterial3D" id="MatParquet"]
 albedo_texture = ExtResource("26_parquet")
 roughness = 0.6
@@ -2217,3 +2219,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3, 20.6)
 
 [node name="Collision" type="CollisionShape3D" parent="BarrieresVide/BarriereVideSortie" unique_id=1424107815]
 shape = SubResource("ShapeBarriereVide")
+
+[node name="Sons" type="Node" parent="." unique_id=1426614145]
+script = ExtResource("48_sons")

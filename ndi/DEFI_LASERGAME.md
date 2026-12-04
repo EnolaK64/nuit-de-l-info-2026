@@ -5,7 +5,8 @@
 2. Tapez votre **pseudo**, puis **Entrée** (ou « Jouer »). « Visite libre » permet de visiter sans chrono.
 3. **H** à tout moment : écran d'aide.
 
-Commandes : souris pour regarder, ZQSD ou flèches pour bouger, E ou clic pour scanner/utiliser, Échap pour libérer la souris, F11 pour le plein écran.
+Commandes : souris pour regarder, ZQSD ou flèches pour bouger, E ou clic pour scanner/utiliser, U pour améliorer le pistolet, F pour tirer,
+H pour l'aide, M pour couper le son, Échap pour libérer la souris, F11 pour le plein écran.
 
 ## Règles
 - Vous avez **3 minutes** pour franchir un maximum de portes et sortir par la **porte de sortie** (dernière salle, « Réparer la planète »).
@@ -45,7 +46,30 @@ Les portes se ressemblent toutes : rien ne révèle leur effet.
 Écran de fin : score, portes franchies, portes différentes, meilleur combo, effets subis, temps,
 nombre de clics, œuvres scannées, murs détruits. Classement top 10 enregistré sur la machine.
 
-## Séquences cachées
-_À compléter_
+## Séquences cachées (6 secrets, +30 points chacun, une fois par partie)
+| Secret | Comment le déclencher | Effet |
+|---|---|---|
+| **Vision de NOVA** | taper les lettres **N O V A** pendant la partie | l'effet de chaque porte s'affiche au-dessus d'elle pendant 10 s |
+| **On a réinventé la roue** | code Konami : **↑ ↑ ↓ ↓ ← → ← →** | vitesse x1,5 jusqu'à la fin de la partie |
+| **Boucle du chat-tartine** | passer **3 fois de suite par la même porte**, à moins de 8 s d'écart | points x2 pendant 20 s |
+| **Paradoxe temporel** | entrer **3 fois dans la salle du temps** (salle 2) en moins de 60 s | +20 secondes au chrono |
+| **Tour du musée** | visiter les **4 salles d'angle** (entrée, salle 8, robotique, alimentation) dans la même partie | +100 points |
+| **Conservateur éclair** | **scanner 3 œuvres** en moins de 30 s | +50 points |
+
+Le nombre de secrets trouvés s'affiche sur l'écran de fin et a son propre classement en ligne.
+
+## Son
+Musique d'ambiance en boucle (elle accélère pendant la dernière minute) et un son pour chaque événement :
+porte, téléportation, miaulement du chat-tartine, jackpot, malus, brouillard, tic-tac de la salle du temps,
+laser, explosion des murs, ricochet, jeton, secret, départ, victoire, temps écoulé.
+**Tous les sons ont été créés par l'équipe par synthèse (script Python) : aucun problème de droits.** Touche M : couper le son.
+
+## Classement en ligne
+- Le dossier `serveur/` contient un serveur Node.js sans dépendance (voir `serveur/LISEZMOI.md`).
+- À la fin de chaque partie, le jeu envoie le score ; l'écran de fin affiche alors le **top 10 en ligne**
+  (sinon le classement local).
+- Page web des classements : `URL/classement` (score, portes, sortie la plus rapide, moins de clics, secrets),
+  mise à jour toutes les 10 s : parfait comme **vue visiteur** pour suivre les parties.
+- Même chose dans un terminal : `curl -sL URL/classement`.
 
 Lien du jeu : _à compléter_ — Code source : _à compléter_

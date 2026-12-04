@@ -6,7 +6,8 @@ extends Node
 ##  - Les effets des portes changent toutes les 30 secondes, et les portes se ressemblent toutes.
 ##  - Franchir des portes à la suite (moins de 4 s d'écart) fait monter un combo (x2 ... x5).
 ##  - Sortir avant la fin du chrono rapporte un bonus de temps.
-##  - Classement local (top 10) avec score, portes, portes différentes, temps, clics, œuvres scannées.
+##  - Classement local (top 10) + classement en ligne si `url_serveur` est renseigné.
+##  - 6 séquences cachées (voir DEFI_LASERGAME.md).
 
 const DUREE_PARTIE := 180.0
 const DUREE_MELANGE := 30.0
@@ -29,8 +30,15 @@ const EFFETS := {
 	"malus": ["BACTÉRIE : -30 points...", 0.0, 1],
 }
 
+## Adresse du serveur de classement en ligne (ex. "https://mon-serveur.onrender.com"). Vide = classement local seulement.
+@export var url_serveur := ""
+
 var en_cours := false
 var pseudo := "Visiteur"
+
+const KONAMI := [KEY_UP, KEY_UP, KEY_DOWN, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_LEFT, KEY_RIGHT]
+const SALLE_DU_TEMPS := Vector2i(0, 2)
+const COINS := [Vector2i(0, 0), Vector2i(0, 3), Vector2i(3, 0), Vector2i(3, 3)]
 
 var _portes: Array = []              # [{id, zone, effet}]
 var _temps := DUREE_PARTIE
@@ -43,6 +51,17 @@ var _combo := 1
 var _meilleur_combo := 1
 var _effets_subis := 0
 var _murs := 0
+var _secrets := {}                   # séquences cachées trouvées pendant la partie
+var _salle := Vector2i(-1, -1)
+var _entrees_temps: Array = []       # instants d'entrée dans la salle du temps
+var _coins_vus := {}
+var _passages_meme_porte := 0
+var _scans: Array = []
+var _touches: Array = []
+var _lettres := ""
+var _vitesse_base := 1.0
+var _etiquettes: Array = []          # Label3D au-dessus des portes (vision de NOVA)
+var _dernier_classement_local: Array = []
 var _dernier_passage := -100.0
 var _derniere_porte := ""
 var _horloge := 0.0
@@ -75,6 +94,9 @@ func _preparer() -> void:
 	var cam := get_viewport().get_camera_3d()
 	_joueur = cam.get_parent() if cam else null
 	_creer_zones_portes()
+	var scanner = get_tree().get_first_node_in_group("artwork_scanner")
+	if scanner and scanner.has_signal("jetons_changed"):
+		scanner.jetons_changed.connect(_sur_scan)
 	var env = _environnement()
 	if env:
 		_brouillard_normal = env.fog_density
@@ -104,7 +126,17 @@ func _creer_zones_portes() -> void:
 			zone.add_child(col)
 			add_child(zone)
 			zone.global_transform = Transform3D(t.basis.orthonormalized(), Vector3(p.x, 1.5, p.z))
-			var porte := {"id": String(zone.name), "zone": zone, "effet": "neutre"}
+			var etiquette := Label3D.new()
+			etiquette.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			etiquette.pixel_size = 0.006
+			etiquette.font_size = 56
+			etiquette.outline_size = 12
+			etiquette.modulate = Color(0.4, 1, 0.9)
+			etiquette.no_depth_test = true
+			etiquette.visible = false
+			add_child(etiquette)
+			etiquette.global_position = Vector3(p.x, 3.6, p.z)
+			var porte := {"id": String(zone.name), "zone": zone, "effet": "neutre", "etiquette": etiquette}
 			zone.body_entered.connect(_sur_porte.bind(porte))
 			_portes.append(porte)
 	_melanger_effets()
@@ -124,6 +156,14 @@ func _sur_porte(corps: Node3D, porte: Dictionary) -> void:
 		return
 	if porte["id"] == _derniere_porte and _horloge - _dernier_passage < 1.2:
 		return
+	# SECRET « boucle du chat » : 3 passages de suite par la même porte, à moins de 8 s d'écart
+	if porte["id"] == _derniere_porte and _horloge - _dernier_passage < 8.0:
+		_passages_meme_porte += 1
+	else:
+		_passages_meme_porte = 1
+	if _passages_meme_porte >= 3:
+		_secret("boucle_chat", "BOUCLE DU CHAT-TARTINE : points x2 pendant 20 s !")
+		_actifs["double_points"] = 20.0
 	# combo
 	if _horloge - _dernier_passage < 4.0:
 		_combo = min(_combo + 1, 5)
@@ -136,6 +176,7 @@ func _sur_porte(corps: Node3D, porte: Dictionary) -> void:
 	var nouvelle := not _differentes.has(porte["id"])
 	_differentes[porte["id"]] = true
 	_ajouter_points(10 * _combo + (5 if nouvelle else 0))
+	_son("porte")
 	_appliquer(porte["effet"])
 	_maj_hud()
 
@@ -150,11 +191,14 @@ func mur_detruit() -> void:
 
 func mur_porteur() -> void:
 	_temps -= 5.0
+	_son("ricochet")
 	_annoncer("MUR PORTEUR ! Le tir ricoche : -5 secondes")
 	_maj_hud()
 
 
 func _ajouter_points(n: int) -> void:
+	if _actifs.has("double_points"):
+		n *= 2
 	if _actifs.has("points_inverses"):
 		n = -n
 	_score += n
@@ -167,6 +211,9 @@ func _appliquer(effet: String) -> void:
 		return
 	_effets_subis += 1
 	_annoncer(EFFETS[effet][0])
+	_son({"teleportation": "teleport", "points_inverses": "miaou", "jackpot": "jackpot", "malus": "malus",
+		"commandes_inversees": "glitch", "realite_virtuelle": "glitch", "brouillard": "vent",
+		"temps_arrete": "temps", "temps_rapide": "temps", "exosquelette": "boost"}.get(effet, "porte"))
 	var duree: float = EFFETS[effet][1]
 	match effet:
 		"teleportation":
@@ -183,7 +230,7 @@ func _appliquer(effet: String) -> void:
 				_joueur.set("inversion", -1.0)
 		"exosquelette":
 			if _joueur:
-				_joueur.set("vitesse_mult", 2.0)
+				_joueur.set("vitesse_mult", 2.0 * _vitesse_base)
 		"brouillard":
 			var env = _environnement()
 			if env:
@@ -202,7 +249,10 @@ func _fin_effet(effet: String) -> void:
 				_joueur.set("inversion", 1.0)
 		"exosquelette":
 			if _joueur:
-				_joueur.set("vitesse_mult", 1.0)
+				_joueur.set("vitesse_mult", _vitesse_base)
+		"vision_nova":
+			for porte in _portes:
+				porte["etiquette"].visible = false
 		"brouillard":
 			var env = _environnement()
 			if env:
@@ -234,7 +284,14 @@ func _process(delta: float) -> void:
 	if _avant_melange <= 0.0:
 		_avant_melange = DUREE_MELANGE
 		_melanger_effets()
+		_son("melange")
 		_annoncer("Les inventions se dérèglent : les portes ont changé !")
+		if _actifs.has("vision_nova"):
+			_maj_etiquettes()
+	_suivre_salles()
+	var sons = get_tree().get_first_node_in_group("sons")
+	if sons:
+		sons.vitesse_musique(1.15 if _temps < 60.0 else 1.0)
 	for e in _actifs.keys():
 		_actifs[e] -= delta
 		if _actifs[e] <= 0.0:
@@ -251,6 +308,26 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if en_cours and event is InputEventMouseButton and event.pressed:
 		_clics += 1
+	if en_cours and event is InputEventKey and event.pressed and not event.echo:
+		# SECRET « Konami » : ↑ ↑ ↓ ↓ ← → ← →
+		_touches.append(event.keycode)
+		if _touches.size() > KONAMI.size():
+			_touches.pop_front()
+		if _touches == KONAMI:
+			_touches.clear()
+			if _secret("konami", "ON A RÉINVENTÉ LA ROUE : vitesse x1,5 jusqu'à la fin !"):
+				_vitesse_base = 1.5
+				if _joueur and not _actifs.has("exosquelette"):
+					_joueur.set("vitesse_mult", _vitesse_base)
+		# SECRET « NOVA » : taper N O V A pour voir l'effet de chaque porte pendant 10 s
+		var lettre := OS.get_keycode_string(event.keycode)
+		if lettre.length() == 1:
+			_lettres = (_lettres + lettre.to_upper()).right(4)
+			if _lettres == "NOVA":
+				_lettres = ""
+				_secret("nova", "VISION DE NOVA : l'effet de chaque porte s'affiche pendant 10 s !")
+				_actifs["vision_nova"] = 10.0
+				_maj_etiquettes()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -259,6 +336,112 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		_aide.visible = not _aide.visible
 		get_viewport().set_input_as_handled()
+
+
+# ================================================================ séquences cachées
+
+func _secret(nom: String, texte: String) -> bool:
+	if _secrets.has(nom):
+		return false
+	_secrets[nom] = true
+	_score += 30
+	_son("secret")
+	_annoncer("SECRET TROUVÉ (+30) — " + texte)
+	return true
+
+
+func _suivre_salles() -> void:
+	if _joueur == null:
+		return
+	var p := _joueur.global_position
+	var s := Vector2i(clampi(int(floor((p.x + 20.0) / 10.0)), 0, 3), clampi(int(floor((p.z + 20.0) / 10.0)), 0, 3))
+	if s == _salle:
+		return
+	_salle = s
+	# SECRET « paradoxe temporel » : entrer 3 fois dans la salle du temps en moins de 60 s
+	if s == SALLE_DU_TEMPS:
+		_entrees_temps.append(_horloge)
+		_entrees_temps = _entrees_temps.filter(func(t): return _horloge - t < 60.0)
+		if _entrees_temps.size() >= 3 and _secret("paradoxe", "PARADOXE TEMPOREL : +20 secondes au chrono !"):
+			_temps += 20.0
+	# SECRET « tour du musée » : visiter les 4 salles d'angle pendant la même partie
+	if s in COINS:
+		_coins_vus[s] = true
+		if _coins_vus.size() == 4:
+			_secret("tour", "TOUR DU MUSÉE : les 4 coins visités, +100 points !")
+			_score += 100
+
+
+# SECRET « conservateur éclair » : scanner 3 œuvres en moins de 30 s
+func _sur_scan(_total: int, delta: int) -> void:
+	if not en_cours or delta <= 0:
+		return
+	_son("jeton")
+	_scans.append(_horloge)
+	_scans = _scans.filter(func(t): return _horloge - t < 30.0)
+	if _scans.size() >= 3 and _secret("eclair", "CONSERVATEUR ÉCLAIR : 3 œuvres en 30 s, +50 points !"):
+		_score += 50
+
+
+func _maj_etiquettes() -> void:
+	for porte in _portes:
+		var e: String = porte["effet"]
+		porte["etiquette"].text = "porte normale" if e == "neutre" else _nom_porte(e)
+		porte["etiquette"].visible = true
+
+
+func _nom_porte(e: String) -> String:
+	match e:
+		"teleportation": return "Téléportation"
+		"jackpot": return "Jackpot +50"
+		"malus": return "Malus -30"
+	return _nom_court(e)
+
+
+func _son(nom: String) -> void:
+	var sons = get_tree().get_first_node_in_group("sons")
+	if sons:
+		sons.jouer(nom)
+
+
+# ================================================================ classement en ligne
+
+func _envoyer_en_ligne(ligne: Dictionary) -> void:
+	if url_serveur.strip_edges() == "":
+		return
+	var envoi := HTTPRequest.new()
+	add_child(envoi)
+	envoi.request_completed.connect(_sur_envoi.bind(envoi))
+	var donnees := ligne.duplicate()
+	donnees.erase("_moi")
+	var err := envoi.request(url_serveur.trim_suffix("/") + "/api/scores", ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(donnees))
+	if err != OK:
+		envoi.queue_free()
+
+
+func _sur_envoi(_resultat: int, _code: int, _entetes: PackedStringArray, _corps: PackedByteArray, envoi: HTTPRequest) -> void:
+	envoi.queue_free()
+	var lecture := HTTPRequest.new()
+	add_child(lecture)
+	lecture.request_completed.connect(_sur_classement.bind(lecture))
+	if lecture.request(url_serveur.trim_suffix("/") + "/api/scores?tri=score&limite=10") != OK:
+		lecture.queue_free()
+
+
+func _sur_classement(resultat: int, code: int, _entetes: PackedStringArray, corps: PackedByteArray, lecture: HTTPRequest) -> void:
+	lecture.queue_free()
+	if resultat != HTTPRequest.RESULT_SUCCESS or code != 200:
+		return
+	var d = JSON.parse_string(corps.get_string_from_utf8())
+	if typeof(d) != TYPE_DICTIONARY or typeof(d.get("scores")) != TYPE_ARRAY:
+		return
+	var txt := "CLASSEMENT EN LIGNE (top 10)\n\n"
+	var i := 0
+	for c in d["scores"]:
+		i += 1
+		var moi: bool = str(c.get("pseudo", "")) == pseudo and int(c.get("score", 0)) == _score
+		txt += "%s%2d. %-16s %6d pts   %3d portes   %s%s\n" % [">> " if moi else "   ", i, str(c.get("pseudo", "?")), int(c.get("score", 0)), int(c.get("portes", 0)), _mmss(float(c.get("temps", 0))), " <<" if moi else ""]
+	_lbl_classement.text = txt
 
 
 # ================================================================ début / fin
@@ -288,6 +471,17 @@ func _demarrer(_t := "") -> void:
 	_meilleur_combo = 1
 	_effets_subis = 0
 	_murs = 0
+	_secrets.clear()
+	_salle = Vector2i(-1, -1)
+	_entrees_temps.clear()
+	_coins_vus.clear()
+	_passages_meme_porte = 0
+	_scans.clear()
+	_touches.clear()
+	_lettres = ""
+	_vitesse_base = 1.0
+	if _joueur:
+		_joueur.set("vitesse_mult", 1.0)
 	_dernier_passage = -100.0
 	get_tree().call_group("mur_fragile", "reparer")
 	_derniere_porte = ""
@@ -299,6 +493,10 @@ func _demarrer(_t := "") -> void:
 		_joueur.rotation = Vector3.ZERO
 	en_cours = true
 	_mettre_en_pause(false)
+	var sons = get_tree().get_first_node_in_group("sons")
+	if sons:
+		sons.musique(true)
+	_son("depart")
 	_annoncer("C'est parti, %s ! Trouvez la sortie en 3 minutes." % pseudo)
 
 
@@ -309,6 +507,9 @@ func _visite_libre() -> void:
 	_lbl_score.text = ""
 	_lbl_infos.text = "Visite libre  —  H : aide"
 	_lbl_effets.text = ""
+	var sons = get_tree().get_first_node_in_group("sons")
+	if sons:
+		sons.musique(false)
 	_mettre_en_pause(false)
 
 
@@ -318,24 +519,26 @@ func terminer(sortie: bool) -> void:
 		return
 	en_cours = false
 	_tout_annuler()
+	_son("fin" if sortie else "buzzer")
 	var bonus := int(_temps) * 2 if sortie else 0
 	_score += bonus
 	var scanner = get_tree().get_first_node_in_group("artwork_scanner")
 	var oeuvres: int = scanner.get_scanned_count() if scanner else 0
 	var duree := DUREE_PARTIE - _temps
 	var ligne := {"pseudo": pseudo, "score": _score, "portes": _franchies, "differentes": _differentes.size(),
-		"temps": int(round(duree)), "clics": _clics, "oeuvres": oeuvres, "combo": _meilleur_combo, "murs": _murs, "sortie": sortie}
+		"temps": int(round(duree)), "clics": _clics, "oeuvres": oeuvres, "combo": _meilleur_combo, "murs": _murs, "secrets": _secrets.size(), "sortie": sortie}
 	var classement := _enregistrer(ligne)
 	var titre := "SORTIE TROUVÉE !" if sortie else "TEMPS ÉCOULÉ !"
-	_lbl_fin.text = "%s\n\n%s : %d points\n\nPortes franchies : %d  (dont %d différentes)\nMeilleur combo : x%d     Effets subis : %d     Murs détruits : %d\nTemps : %s     Clics : %d     Œuvres scannées : %d%s" % [
-		titre, pseudo, _score, _franchies, _differentes.size(), _meilleur_combo, _effets_subis, _murs,
+	_lbl_fin.text = "%s\n\n%s : %d points\n\nPortes franchies : %d  (dont %d différentes)\nMeilleur combo : x%d     Effets subis : %d     Murs détruits : %d     Secrets : %d / 6\nTemps : %s     Clics : %d     Œuvres scannées : %d%s" % [
+		titre, pseudo, _score, _franchies, _differentes.size(), _meilleur_combo, _effets_subis, _murs, _secrets.size(),
 		_mmss(duree), _clics, oeuvres, ("\nBonus de temps : +%d" % bonus) if sortie else ""]
-	var txt := "CLASSEMENT (top 10)\n\n"
+	var txt := "CLASSEMENT LOCAL (top 10)\n\n"
 	for i in classement.size():
 		var c: Dictionary = classement[i]
 		var moi: bool = c.get("_moi", false)
 		txt += "%s%2d. %-16s %6d pts   %3d portes   %s%s\n" % [">> " if moi else "   ", i + 1, str(c["pseudo"]), int(c["score"]), int(c["portes"]), _mmss(float(c["temps"])), " <<" if moi else ""]
 	_lbl_classement.text = txt
+	_envoyer_en_ligne(ligne)
 	_fin.visible = true
 	_mettre_en_pause(true)
 	(_fin.find_child("Rejouer", true, false) as Button).grab_focus()
@@ -405,6 +608,8 @@ func _nom_court(e: String) -> String:
 		"brouillard": return "Brouillard"
 		"realite_virtuelle": return "Couleurs inversées"
 		"points_inverses": return "Points inversés"
+		"double_points": return "Points x2"
+		"vision_nova": return "Vision de NOVA"
 	return e
 
 
@@ -491,7 +696,7 @@ func _creer_interface() -> void:
 	_aide = _panneau(Vector2(820, 0))
 	var va := _aide.get_child(0) as VBoxContainer
 	va.add_child(_texte(34, Color(0.75, 0.6, 1), "AIDE  —  NUIT AU MUSÉE"))
-	va.add_child(_texte(17, Color.WHITE, "But : franchir un maximum de portes et sortir par la porte de sortie (dernière salle) avant la fin du chrono.\n\n+10 points par porte, multipliés par le combo (portes enchaînées en moins de 4 s, jusqu'à x5).\n+5 points la première fois qu'on passe une porte. Bonus de temps si on sort avant la fin.\n\nChaque porte a un effet d'invention, et les effets changent toutes les 30 secondes :\nchrono arrêté ou accéléré, téléportation, commandes inversées, vitesse x2, brouillard,\ncouleurs inversées, points inversés, jackpot +50, malus -30... ou rien du tout.\nLes portes se ressemblent toutes : à vous de vous souvenir !\n\nScanner les œuvres (E) et jouer au blackjack rapportent des jetons. Avec 20 jetons, améliorez\nle pistolet (U) : touche F pour détruire les murs fragiles (fines fissures) = raccourcis, +20 points.\nMais tirer sur un mur porteur coûte 5 secondes !\n\nH : fermer l'aide"))
+	va.add_child(_texte(17, Color.WHITE, "But : franchir un maximum de portes et sortir par la porte de sortie (dernière salle) avant la fin du chrono.\n\n+10 points par porte, multipliés par le combo (portes enchaînées en moins de 4 s, jusqu'à x5).\n+5 points la première fois qu'on passe une porte. Bonus de temps si on sort avant la fin.\n\nChaque porte a un effet d'invention, et les effets changent toutes les 30 secondes :\nchrono arrêté ou accéléré, téléportation, commandes inversées, vitesse x2, brouillard,\ncouleurs inversées, points inversés, jackpot +50, malus -30... ou rien du tout.\nLes portes se ressemblent toutes : à vous de vous souvenir !\n\nScanner les œuvres (E) et jouer au blackjack rapportent des jetons. Avec 20 jetons, améliorez\nle pistolet (U) : touche F pour détruire les murs fragiles (fines fissures) = raccourcis, +20 points.\nMais tirer sur un mur porteur coûte 5 secondes !\n\n6 séquences secrètes sont cachées dans le musée... Une piste : NOVA voit tout.\n\nH : fermer l'aide"))
 	_aide.visible = false
 	_hud.add_child(_aide)
 

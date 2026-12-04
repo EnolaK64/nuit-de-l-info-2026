@@ -96,6 +96,7 @@ func _acheter() -> void:
 		return
 	v.ajouter_jetons(-COUT)
 	ameliore = true
+	_son("jackpot")
 	_maj_panneau()
 	_message("PISTOLET AMÉLIORÉ ! Appuyez sur F pour détruire les murs fragiles.")
 	_basculer_panneau()
@@ -122,6 +123,7 @@ func _tirer() -> void:
 		var cible = res["collider"]
 		if cible and cible.has_method("casser"):
 			cible.casser(direction)
+			_son("explosion")
 			var nuit = get_tree().get_first_node_in_group("nuit")
 			if nuit and nuit.en_cours:
 				nuit.mur_detruit()
@@ -134,7 +136,9 @@ func _tirer() -> void:
 			if nuit and nuit.en_cours:
 				nuit.mur_porteur()
 			else:
+				_son("ricochet")
 				_message("Ce mur est trop solide...")
+	_son("laser")
 	_laser(depart + direction * 0.4 - cam.global_transform.basis.y * 0.15, point)
 
 
@@ -162,6 +166,12 @@ func _laser(a: Vector3, b: Vector3) -> void:
 	var tw := rayon.create_tween()
 	tw.tween_property(mat, "albedo_color:a", 0.0, 0.25)
 	tw.tween_callback(rayon.queue_free)
+
+
+func _son(nom: String) -> void:
+	var sons = get_tree().get_first_node_in_group("sons")
+	if sons:
+		sons.jouer(nom)
 
 
 # ================================================================ interface
