@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scanner/scanner_intro_popup.gd" id="1_intro"]
+
+[node name="ScannerIntroPopup" type="AcceptDialog"]
+title = "ChronoScan-46"
+size = Vector2i(500, 330)
+visible = false
+min_size = Vector2i(460, 280)
+ok_button_text = "Commencer"
+dialog_text = "ChronoScan-46 — Boîtier scanner portable connecté
+
+Emplacement : porté lors de la visite du musée des innovations techniques (2006–2046).
+
+Rôle : mesurer la distance à une œuvre visée, analyser sa signature technologique et protéger le matériel sensible contre la surchauffe et les interférences.
+
+Mesures en direct (calibrage scanner médical) :
+• Distance (m) — affichée uniquement lorsque vous visez une œuvre
+• Température (°C) — repos 23 °C, critique ≥ 43 °C (IEC 60601-2-37)
+• Rayonnement EM (µT) — repos 0,5 µT, critique ≥ 100 µT (ICNIRP / UE)
+
+Lors d'un scan (E ou clic), température et rayonnement montent puis redescendent lentement au repos. Cliquez sur l'indicateur en haut à droite (ou appuyez sur T) pour ouvrir le panneau et simuler un dépassement de seuil."
+dialog_autowrap = true
+script = ExtResource("1_intro")

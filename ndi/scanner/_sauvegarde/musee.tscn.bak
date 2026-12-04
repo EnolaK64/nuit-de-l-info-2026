@@ -1,0 +1,2224 @@
+[gd_scene format=3 uid="uid://b1bpwnwrteb17"]
+
+[ext_resource type="Script" uid="uid://lf1cvnbmtrpm" path="res://joueur.gd" id="1_gbaiy"]
+[ext_resource type="PackedScene" path="res://velo.tscn" id="2_velo"]
+[ext_resource type="Texture2D" uid="uid://keig0oog5jbu" path="res://tableaux/tableau_salle_du_temps.png" id="3_manif"]
+[ext_resource type="Texture2D" uid="uid://bj7y64fmyghn2" path="res://tableaux/tableau_trou_blanc.png" id="4_fix"]
+[ext_resource type="Texture2D" uid="uid://7y74k2gsmt3o" path="res://tableaux/tableau_puce.png" id="5_salle"]
+[ext_resource type="Texture2D" uid="uid://ck4oy367fhvhp" path="res://tableaux/tableau_implant_oeil.png" id="6_portrait"]
+[ext_resource type="Texture2D" uid="uid://cpfnjyxegsh0v" path="res://tableaux/tableau_ascenseur_spatial.png" id="7_rsa"]
+[ext_resource type="Texture2D" uid="uid://ca3sfava16o4f" path="res://tableaux/tableau_sphere_dyson.png" id="8_machine"]
+[ext_resource type="Texture2D" uid="uid://dyny08pqlscst" path="res://tableaux/tableau_singularite.png" id="10_wifi"]
+[ext_resource type="Texture2D" uid="uid://dceoqaemswf6p" path="res://tableaux/tableau_traducteur.png" id="11_voiture"]
+[ext_resource type="Texture2D" uid="uid://b1jxcv17jjxvg" path="res://tableaux/tableau_voyage_interstellaire.png" id="12_pc"]
+[ext_resource type="Texture2D" uid="uid://blas8gs523rm7" path="res://tableaux/tableau_vie_extraterrestre.png" id="13_cle"]
+[ext_resource type="Texture2D" uid="uid://bth4j03putguy" path="res://tableaux/tableau_meteo.png" id="14_texte"]
+[ext_resource type="Texture2D" uid="uid://cfbxkit6six5o" path="res://tableaux/tableau_antigravite.png" id="15_cerveau"]
+[ext_resource type="Texture2D" uid="uid://c12574h8weru4" path="res://tableaux/portail.png" id="17_portail"]
+[ext_resource type="Script" uid="uid://cul3qj6itlcvh" path="res://visite.gd" id="18_visite"]
+[ext_resource type="Script" uid="uid://dgte235hcaete" path="res://casino.gd" id="19_casino"]
+[ext_resource type="Texture2D" uid="uid://dgycsu7mmgjsf" path="res://tableaux/tableau_chat_tartine.png" id="20_chat"]
+[ext_resource type="PackedScene" path="res://scanner/chrono_scan_hud.tscn" id="20_chronoscan"]
+[ext_resource type="Script" uid="uid://cg1n010up524f" path="res://rotation.gd" id="21_rotation"]
+[ext_resource type="PackedScene" uid="uid://b57wky6yxshym" path="res://scanner/chronoscan_toolgun.glb" id="21_toolgun"]
+[ext_resource type="Script" uid="uid://cmj5rk06c10tb" path="res://tunnel.gd" id="22_tunnel"]
+[ext_resource type="Texture2D" uid="uid://dnotmjlkxm0cr" path="res://tableaux/tableau_chaussettes.png" id="23_chaussettes"]
+[ext_resource type="Texture2D" uid="uid://bq3527qm6r130" path="res://tableaux/tableau_frigo.png" id="24_frigo"]
+[ext_resource type="PackedScene" path="res://barriere.tscn" id="25_barriere"]
+[ext_resource type="Texture2D" uid="uid://0flr5syfm7fj" path="res://tableaux/parquet.png" id="26_parquet"]
+[ext_resource type="Texture2D" uid="uid://0lypw8ivnjhh" path="res://tableaux/tableau_pansement.png" id="27_pansement"]
+[ext_resource type="Texture2D" uid="uid://deohu5cygmjux" path="res://tableaux/tableau_organes.png" id="28_organes"]
+[ext_resource type="Texture2D" uid="uid://ibpbnp57k2mx" path="res://tableaux/tableau_ferme_verticale.png" id="29_fermeverticale"]
+[ext_resource type="Texture2D" uid="uid://du5132smpaxpp" path="res://tableaux/tableau_imprimante_repas.png" id="30_imprimanterepas"]
+[ext_resource type="Texture2D" uid="uid://bfs8jxvbexh2b" path="res://tableaux/tableau_route_solaire.png" id="31_routesolaire"]
+[ext_resource type="Texture2D" uid="uid://cr3nl35vkjnos" path="res://tableaux/tableau_ville_sous_marine.png" id="32_villesousmarine"]
+[ext_resource type="Texture2D" uid="uid://caaa4c0t7xdc7" path="res://tableaux/tableau_aspirateur_co2.png" id="33_aspirateurco2"]
+[ext_resource type="Texture2D" uid="uid://cvwv34743f6xo" path="res://tableaux/tableau_bacterie.png" id="34_bacterie"]
+[ext_resource type="Texture2D" uid="uid://cx6w1i1ymav6n" path="res://tableaux/tableau_robot_domestique.png" id="35_robotdomestique"]
+[ext_resource type="Texture2D" uid="uid://cl2u3fiotyagd" path="res://tableaux/tableau_exosquelette.png" id="36_exosquelette"]
+[ext_resource type="Texture2D" uid="uid://clsxb2pbrujgi" path="res://tableaux/tableau_realite_virtuelle.png" id="37_realitevirtuelle"]
+[ext_resource type="Texture2D" uid="uid://dpakaoinrmvv5" path="res://tableaux/tableau_concert_holo.png" id="38_concertholo"]
+[ext_resource type="Texture2D" uid="uid://c6xre2d01efci" path="res://tableaux/tableau_roue.png" id="39_roue"]
+[ext_resource type="Script" uid="uid://j52ynq0sh6ls" path="res://fin.gd" id="40_fin"]
+[ext_resource type="PackedScene" path="res://tas_chaussettes.tscn" id="41_tas"]
+[ext_resource type="Script" uid="uid://ceih8fafuy77y" path="res://produit_objet.gd" id="42_produit"]
+[ext_resource type="Script" uid="uid://dlerddfmu41lf" path="res://fiche_produit.gd" id="43_fiche"]
+[ext_resource type="Script" uid="uid://b28qroyus78oo" path="res://nuit.gd" id="44_nuit"]
+[ext_resource type="Script" uid="uid://bnufdisusb6t" path="res://pistolet.gd" id="45_pistolet"]
+[ext_resource type="Script" uid="uid://c2rg53g1e6y8t" path="res://mur_fragile.gd" id="46_fragile"]
+[ext_resource type="Texture2D" uid="uid://bc4g18ytaj6u8" path="res://tableaux/fissure.png" id="47_fissure"]
+
+[ext_resource type="Script" path="res://sons.gd" id="48_sons"]
+
+[sub_resource type="StandardMaterial3D" id="MatParquet"]
+albedo_texture = ExtResource("26_parquet")
+roughness = 0.6
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="Environment" id="Environment_musee"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.03, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.37, 0.33, 1)
+ambient_light_energy = 0.35
+fog_enabled = true
+fog_light_color = Color(0.05, 0.05, 0.07, 1)
+fog_density = 0.03
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gbaiy"]
+
+[sub_resource type="BoxMesh" id="MeshFauxMur"]
+size = Vector3(0.5, 3.5, 2.2)
+
+[sub_resource type="QuadMesh" id="MeshVortex"]
+size = Vector2(2, 3)
+
+[sub_resource type="Shader" id="ShaderVortex"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled;
+
+uniform vec4 couleur_a : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform vec4 couleur_b : source_color = vec4(0.35, 0.6, 1.0, 1.0);
+uniform float vitesse = 0.0;
+
+void fragment() {
+	vec2 uv = UV * 2.0 - 1.0;
+	float r = length(uv);
+	if (r > 0.9) {
+		discard;
+	}
+	float a = atan(uv.y, uv.x);
+	float t = TIME * vitesse;
+	float tourbillon = sin(a * 4.0 + r * 9.0 - t * 2.0) * 0.5 + 0.5;
+	float ondes = sin(r * 14.0 - t * 3.0) * 0.5 + 0.5;
+	vec3 couleur = mix(couleur_a.rgb, couleur_b.rgb, tourbillon * r);
+	couleur += ondes * 0.15 * r;
+	ALBEDO = couleur;
+	ALPHA = 0.92;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="MatVortex"]
+render_priority = 0
+shader = SubResource("ShaderVortex")
+shader_parameter/couleur_a = Color(1, 1, 1, 1)
+shader_parameter/couleur_b = Color(0.35, 0.6, 1, 1)
+shader_parameter/vitesse = 0.0
+
+[sub_resource type="PlaneMesh" id="CSol"]
+size = Vector2(9.5, 9.5)
+
+[sub_resource type="Shader" id="ShaderGrille"]
+code = "shader_type spatial;
+
+uniform vec4 fond : source_color = vec4(0.02, 0.02, 0.05, 1.0);
+uniform vec4 ligne_a : source_color = vec4(0.1, 0.9, 1.0, 1.0);
+uniform vec4 ligne_b : source_color = vec4(0.9, 0.2, 1.0, 1.0);
+uniform float carreaux = 9.5;
+
+void fragment() {
+	vec2 g = fract(UV * carreaux);
+	float l = clamp(step(0.95, g.x) + step(0.95, g.y), 0.0, 1.0);
+	vec3 c = mix(ligne_a.rgb, ligne_b.rgb, UV.x);
+	ALBEDO = mix(fond.rgb, c, l);
+	EMISSION = c * l * 2.0;
+	METALLIC = 0.6;
+	ROUGHNESS = 0.2;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="MatGrille"]
+render_priority = 0
+shader = SubResource("ShaderGrille")
+shader_parameter/fond = Color(0.02, 0.02, 0.05, 1)
+shader_parameter/ligne_a = Color(0.1, 0.9, 1, 1)
+shader_parameter/ligne_b = Color(0.9, 0.2, 1, 1)
+shader_parameter/carreaux = 9.5
+
+[sub_resource type="BoxMesh" id="CBox_9500_10_9500"]
+size = Vector3(9.5, 0.01, 9.5)
+
+[sub_resource type="StandardMaterial3D" id="MatCasinoMur"]
+albedo_color = Color(0.03, 0.03, 0.07, 1)
+metallic = 0.5
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="CBox_9500_7000_10"]
+size = Vector3(9.5, 7, 0.01)
+
+[sub_resource type="BoxMesh" id="CBox_10_7000_9500"]
+size = Vector3(0.01, 7, 9.5)
+
+[sub_resource type="BoxMesh" id="CBox_20_40_9400"]
+size = Vector3(0.02, 0.04, 9.4)
+
+[sub_resource type="StandardMaterial3D" id="MatNeonCyan"]
+shading_mode = 0
+albedo_color = Color(0.3, 0.95, 1, 1)
+
+[sub_resource type="BoxMesh" id="CBox_20_40_3500"]
+size = Vector3(0.02, 0.04, 3.5)
+
+[sub_resource type="BoxMesh" id="CBox_9400_40_20"]
+size = Vector3(9.4, 0.04, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="MatNeonRose"]
+shading_mode = 0
+albedo_color = Color(1, 0.3, 0.9, 1)
+
+[sub_resource type="BoxMesh" id="CBox_40_7000_40"]
+size = Vector3(0.04, 7, 0.04)
+
+[sub_resource type="CylinderMesh" id="CCyl_450_650_850"]
+top_radius = 0.45
+bottom_radius = 0.65
+height = 0.85
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="MatMetalSombre"]
+albedo_color = Color(0.1, 0.1, 0.14, 1)
+metallic = 0.9
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CCyl_1400_1400_80"]
+top_radius = 1.4
+bottom_radius = 1.4
+height = 0.08
+radial_segments = 48
+
+[sub_resource type="TorusMesh" id="CTor_1340_1420"]
+inner_radius = 1.34
+outer_radius = 1.42
+rings = 48
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="CCyl_1300_1300_10"]
+top_radius = 1.3
+bottom_radius = 1.3
+height = 0.01
+radial_segments = 48
+
+[sub_resource type="StandardMaterial3D" id="MatHolo"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.3, 0.9, 1, 0.25)
+
+[sub_resource type="CylinderMesh" id="CCyl_70_70_100"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.1
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CCyl_70_70_140"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.14
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CCyl_70_70_60"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.06
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="MatNeonJaune"]
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.2, 1)
+
+[sub_resource type="CylinderMesh" id="CCyl_70_70_120"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.12
+radial_segments = 16
+
+[sub_resource type="CylinderShape3D" id="ShapeTable"]
+height = 0.95
+radius = 1.4
+
+[sub_resource type="BoxShape3D" id="ShapeNova"]
+size = Vector3(0.8, 2.2, 1.1)
+
+[sub_resource type="TorusMesh" id="CTor_550_620"]
+inner_radius = 0.55
+outer_radius = 0.62
+rings = 48
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="CTor_280_330"]
+inner_radius = 0.28
+outer_radius = 0.33
+rings = 48
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="CCyl_550_550_10"]
+top_radius = 0.55
+bottom_radius = 0.55
+height = 0.01
+radial_segments = 48
+
+[sub_resource type="BoxMesh" id="CBox_1100_15_30"]
+size = Vector3(1.1, 0.015, 0.03)
+
+[sub_resource type="SphereMesh" id="CSph_50"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="CCyl_220_300_100"]
+top_radius = 0.22
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 24
+
+[sub_resource type="CapsuleMesh" id="CCap_320_1100"]
+radius = 0.32
+height = 1.1
+
+[sub_resource type="StandardMaterial3D" id="MatRobot"]
+albedo_color = Color(0.92, 0.93, 0.97, 1)
+metallic = 0.4
+roughness = 0.25
+
+[sub_resource type="TorusMesh" id="CTor_300_360"]
+inner_radius = 0.3
+outer_radius = 0.36
+rings = 48
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="CBox_450_360_500"]
+size = Vector3(0.45, 0.36, 0.5)
+
+[sub_resource type="BoxMesh" id="CBox_20_100_380"]
+size = Vector3(0.02, 0.1, 0.38)
+
+[sub_resource type="CylinderMesh" id="CCyl_12_12_250"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.25
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="CSph_45"]
+radius = 0.045
+height = 0.09
+
+[sub_resource type="CapsuleMesh" id="CCap_70_700"]
+radius = 0.07
+height = 0.7
+
+[sub_resource type="BoxMesh" id="CBox_3600_1500_40"]
+size = Vector3(3.6, 1.5, 0.04)
+
+[sub_resource type="BoxMesh" id="CBox_3700_50_30"]
+size = Vector3(3.7, 0.05, 0.03)
+
+[sub_resource type="BoxMesh" id="CBox_50_1600_30"]
+size = Vector3(0.05, 1.6, 0.03)
+
+[sub_resource type="BoxMesh" id="CBox_3500_40_20"]
+size = Vector3(3.5, 0.04, 0.02)
+
+[sub_resource type="BoxMesh" id="CBox_20_40_2750"]
+size = Vector3(0.02, 0.04, 2.75)
+
+[sub_resource type="BoxMesh" id="SBox_9500_7000_10"]
+size = Vector3(9.5, 7, 0.01)
+
+[sub_resource type="Shader" id="ShaderEspace"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled;
+
+uniform float densite = 2.5;
+varying vec3 wpos;
+
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+	vec2 p = (wpos.xz + wpos.y * vec2(1.3, 0.7)) * densite;
+	vec2 id = floor(p);
+	vec2 f = fract(p) - 0.5;
+	float h = hash(id);
+	float etoile = step(0.9, h) * smoothstep(0.2, 0.0, length(f));
+	float scintille = 0.6 + 0.4 * sin(TIME * 2.0 + h * 40.0);
+	vec3 fond = mix(vec3(0.01, 0.0, 0.04), vec3(0.08, 0.02, 0.15), clamp(wpos.y / 7.0, 0.0, 1.0));
+	ALBEDO = fond + vec3(etoile * scintille);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="MatEspace"]
+render_priority = 0
+shader = SubResource("ShaderEspace")
+shader_parameter/densite = 2.5
+
+[sub_resource type="BoxMesh" id="SBox_10_7000_9500"]
+size = Vector3(0.01, 7, 9.5)
+
+[sub_resource type="BoxMesh" id="SBox_3750_7000_10"]
+size = Vector3(3.75, 7, 0.01)
+
+[sub_resource type="BoxMesh" id="SBox_2000_4000_10"]
+size = Vector3(2, 4, 0.01)
+
+[sub_resource type="BoxMesh" id="SBox_10_7000_3750"]
+size = Vector3(0.01, 7, 3.75)
+
+[sub_resource type="BoxMesh" id="SBox_10_4000_2000"]
+size = Vector3(0.01, 4, 2)
+
+[sub_resource type="PlaneMesh" id="SPlafond"]
+size = Vector2(9.5, 9.5)
+
+[sub_resource type="CylinderShape3D" id="ShapeSocleTemps"]
+height = 0.6
+radius = 1.1
+
+[sub_resource type="CylinderMesh" id="SCyl_900_1100_600"]
+top_radius = 0.9
+bottom_radius = 1.1
+height = 0.6
+radial_segments = 32
+
+[sub_resource type="TorusMesh" id="STor_860_940"]
+inner_radius = 0.86
+outer_radius = 0.94
+rings = 48
+ring_segments = 10
+[sub_resource type="StandardMaterial3D" id="MatSocleSombre"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+metallic = 0.1
+roughness = 0.25
+
+[sub_resource type="TorusMesh" id="STor_1600_1660"]
+inner_radius = 1.6
+outer_radius = 1.66
+ring_segments = 10
+
+[sub_resource type="SphereMesh" id="SSph_300"]
+radius = 0.3
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="MatNoirAbsolu"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="TorusMesh" id="STor_400_800"]
+inner_radius = 0.4
+outer_radius = 0.8
+rings = 48
+ring_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="MatDisqueOrange"]
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.1, 1)
+
+[sub_resource type="SphereMesh" id="SSph_550"]
+radius = 0.55
+height = 1.1
+
+[sub_resource type="StandardMaterial3D" id="MatHaloOrange"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.1, 0.15)
+
+[sub_resource type="SphereMesh" id="SSph_250"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="MatBlanc"]
+shading_mode = 0
+
+[sub_resource type="TorusMesh" id="STor_350_650"]
+inner_radius = 0.35
+outer_radius = 0.65
+rings = 48
+ring_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="MatDisqueBleu"]
+shading_mode = 0
+albedo_color = Color(0.7, 0.85, 1, 1)
+
+[sub_resource type="SphereMesh" id="SSph_500"]
+
+[sub_resource type="StandardMaterial3D" id="MatHaloBlanc"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.2)
+
+[sub_resource type="TorusMesh" id="STor_100_130"]
+inner_radius = 0.1
+outer_radius = 0.13
+rings = 24
+ring_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="MatTunnel"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.75, 0.4, 1, 0.6)
+
+[sub_resource type="BoxShape3D" id="ShapeScanPortail"]
+size = Vector3(3, 2.6, 1.2)
+
+[sub_resource type="CylinderMesh" id="SCyl_800_800_40"]
+top_radius = 0.8
+bottom_radius = 0.8
+height = 0.04
+radial_segments = 48
+
+[sub_resource type="StandardMaterial3D" id="MatCadran"]
+shading_mode = 0
+albedo_color = Color(0.9, 0.87, 0.78, 1)
+
+[sub_resource type="TorusMesh" id="STor_780_860"]
+inner_radius = 0.78
+outer_radius = 0.86
+rings = 48
+ring_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="MatLaiton"]
+albedo_color = Color(0.78, 0.62, 0.3, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="SBox_40_120_20"]
+size = Vector3(0.04, 0.12, 0.02)
+
+[sub_resource type="BoxMesh" id="SBox_60_400_20"]
+size = Vector3(0.06, 0.4, 0.02)
+
+[sub_resource type="BoxMesh" id="SBox_40_620_20"]
+size = Vector3(0.04, 0.62, 0.02)
+
+[sub_resource type="SphereMesh" id="SSph_50"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="BoxShape3D" id="ShapeFin"]
+size = Vector3(2.2, 3, 1.4)
+
+[sub_resource type="BoxMesh" id="MeshFragile_CSGBox3D5"]
+size = Vector3(0.48, 3, 2.02)
+
+[sub_resource type="StandardMaterial3D" id="MatFissure"]
+albedo_texture = ExtResource("47_fissure")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxShape3D" id="ShapeFragile_CSGBox3D5"]
+size = Vector3(0.48, 3, 2.02)
+
+[sub_resource type="BoxMesh" id="MeshFragile_CSGBox3D8"]
+size = Vector3(0.48, 3, 2.02)
+
+[sub_resource type="BoxShape3D" id="ShapeFragile_CSGBox3D8"]
+size = Vector3(0.48, 3, 2.02)
+
+[sub_resource type="BoxMesh" id="MeshFragile_CSGBox3D9"]
+size = Vector3(2.02, 3, 0.48)
+
+[sub_resource type="BoxShape3D" id="ShapeFragile_CSGBox3D9"]
+size = Vector3(2.02, 3, 0.48)
+
+[sub_resource type="BoxMesh" id="MeshFragile_CSGBox3D12"]
+size = Vector3(0.48, 3, 2.02)
+
+[sub_resource type="BoxShape3D" id="ShapeFragile_CSGBox3D12"]
+size = Vector3(0.48, 3, 2.02)
+
+[sub_resource type="BoxMesh" id="MeshFragile_CSGBox3D10"]
+size = Vector3(0.48, 3, 2.02)
+
+[sub_resource type="BoxShape3D" id="ShapeFragile_CSGBox3D10"]
+size = Vector3(0.48, 3, 2.02)
+
+[sub_resource type="BoxShape3D" id="ShapeBarriereVide"]
+size = Vector3(3, 6, 0.4)
+
+[node name="Node3D" type="Node3D" unique_id=287631613]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1962329496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(40.5, 0.5, 40.5)
+material = SubResource("MatParquet")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=297987414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -20)
+use_collision = true
+size = Vector3(40.5, 7, 0.5)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=1202723946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 10)
+use_collision = true
+size = Vector3(20, 7, 0.5)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=1860722722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.5, 0)
+use_collision = true
+size = Vector3(20, 7, 0.5)
+
+[node name="TrouFragile" type="CSGBox3D" parent="CSGBox3D9" unique_id=1084558206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -2, 0)
+operation = 2
+size = Vector3(2, 3, 0.6)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="." unique_id=865522722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.5, -10)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="." unique_id=1558800541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.5, -10)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="Porte" type="CSGBox3D" parent="CSGBox3D13" unique_id=398765075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.75, 0)
+operation = 2
+size = Vector3(2.2, 3.5, 1)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="." unique_id=1930193814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.5, 0)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D19" unique_id=1099211425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="." unique_id=866589616]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 3.5, 5)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D20" unique_id=742198325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="." unique_id=223021047]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 3.5, 15)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D21" unique_id=440092158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="." unique_id=977502689]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 3.5, 15)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D22" unique_id=2026281631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="." unique_id=1787657625]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 3.5, -5)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D23" unique_id=1522436317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.75, 0)
+operation = 2
+size = Vector3(2.2, 3.5, 1)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="." unique_id=1384151865]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 3.5, -15)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D24" unique_id=1429459451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="." unique_id=844736965]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -10, 3.5, -15)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D25" unique_id=1739790442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="." unique_id=2011262949]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -10, 3.5, 5)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D26" unique_id=1626276661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="." unique_id=1089890308]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 3.5, -5)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D27" unique_id=783987061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="." unique_id=1774619724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.5, 0)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="Porte" type="CSGBox3D" parent="CSGBox3D14" unique_id=1854596769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.75, 0)
+operation = 2
+size = Vector3(2.2, 3.5, 1)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="." unique_id=396607111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.5, 10)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D15" unique_id=1902524823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="." unique_id=1310444849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3.5, 10)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D16" unique_id=468193750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="." unique_id=917244951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3.5, -10)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D17" unique_id=1308150218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="." unique_id=1753112501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.5, -10)
+use_collision = true
+size = Vector3(10, 7, 0.5)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D18" unique_id=659140314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1545003295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 20)
+use_collision = true
+size = Vector3(40.5, 7, 0.5)
+
+[node name="PorteEntree" type="CSGBox3D" parent="CSGBox3D3" unique_id=1406623117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="PorteSortie" type="CSGBox3D" parent="CSGBox3D3" unique_id=1739204856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -2, 0)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1770229773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3.5, 0)
+use_collision = true
+size = Vector3(0.5, 7, 40.5)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1093847521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.5, 15)
+use_collision = true
+size = Vector3(0.5, 7, 10)
+
+[node name="TrouFragile" type="CSGBox3D" parent="CSGBox3D5" unique_id=1196249444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -3.3)
+operation = 2
+size = Vector3(0.6, 3, 2)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=294471223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.5, -5)
+use_collision = true
+size = Vector3(0.5, 7, 10)
+
+[node name="TrouFragile" type="CSGBox3D" parent="CSGBox3D8" unique_id=658990603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -3.2)
+operation = 2
+size = Vector3(0.6, 3, 2)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="." unique_id=531556143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.5, 5)
+use_collision = true
+size = Vector3(0.5, 7, 10)
+
+[node name="TrouFragile" type="CSGBox3D" parent="CSGBox3D12" unique_id=1600086196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 3.2)
+operation = 2
+size = Vector3(0.6, 3, 2)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=136965834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -15)
+use_collision = true
+size = Vector3(0.5, 7, 10)
+
+[node name="TrouFragile" type="CSGBox3D" parent="CSGBox3D10" unique_id=1563859739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 3.2)
+operation = 2
+size = Vector3(0.6, 3, 2)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=406530714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 3.5, 0)
+use_collision = true
+size = Vector3(0.5, 7, 40.5)
+
+[node name="Toit" type="CSGBox3D" parent="." unique_id=795425564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.25, 0)
+use_collision = true
+size = Vector3(40.5, 0.5, 40.5)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=423946139]
+environment = SubResource("Environment_musee")
+
+[node name="Lumieres" type="Node3D" parent="." unique_id=947876999]
+
+[node name="Lumiere1" type="OmniLight3D" parent="Lumieres" unique_id=1497871144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.5, -15)
+light_color = Color(0.75, 0.9, 1, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere2" type="OmniLight3D" parent="Lumieres" unique_id=203694312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.5, -15)
+light_color = Color(0.75, 0.6, 1, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere3" type="OmniLight3D" parent="Lumieres" unique_id=255555737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.5, -15)
+light_color = Color(1, 0.65, 1, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere4" type="OmniLight3D" parent="Lumieres" unique_id=1863673106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6.5, -15)
+light_color = Color(0.85, 0.85, 1, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere5" type="OmniLight3D" parent="Lumieres" unique_id=1250797845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.5, -5)
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere6" type="OmniLight3D" parent="Lumieres" unique_id=302142728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.5, -5)
+light_color = Color(0.6, 1, 0.75, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere7" type="OmniLight3D" parent="Lumieres" unique_id=885310972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.5, -5)
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere8" type="OmniLight3D" parent="Lumieres" unique_id=1351527726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6.5, -5)
+light_color = Color(0.6, 0.3, 1, 1)
+light_energy = 1.2
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere9" type="OmniLight3D" parent="Lumieres" unique_id=224551738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.5, 5)
+light_color = Color(0.4, 0.45, 1, 1)
+light_energy = 0.8
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere10" type="OmniLight3D" parent="Lumieres" unique_id=1189709946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.5, 5)
+light_color = Color(1, 0.7, 0.8, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere11" type="OmniLight3D" parent="Lumieres" unique_id=561060838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.5, 5)
+light_color = Color(0.6, 0.7, 1, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere12" type="OmniLight3D" parent="Lumieres" unique_id=180521324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6.5, 5)
+light_color = Color(0.75, 1, 0.9, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere13" type="OmniLight3D" parent="Lumieres" unique_id=284570285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.5, 15)
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere14" type="OmniLight3D" parent="Lumieres" unique_id=1031247021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.5, 15)
+light_color = Color(0.7, 1, 0.75, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere15" type="OmniLight3D" parent="Lumieres" unique_id=998017869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.5, 15)
+light_color = Color(0.7, 0.85, 1, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+[node name="Lumiere16" type="OmniLight3D" parent="Lumieres" unique_id=250013383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6.5, 15)
+light_color = Color(1, 0.95, 0.7, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 11.0
+
+
+[node name="Joueur" type="CharacterBody3D" parent="." unique_id=513290198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, 18)
+script = ExtResource("1_gbaiy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Joueur" unique_id=583396964]
+shape = SubResource("CapsuleShape3D_gbaiy")
+
+[node name="Camera3D" type="Camera3D" parent="Joueur" unique_id=706204079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="ChronoScanToolgun" parent="Joueur/Camera3D" unique_id=242044889 instance=ExtResource("21_toolgun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.22, -0.45)
+
+[node name="Tableaux" type="Node3D" parent="." unique_id=454226307]
+
+[node name="TableauSalleDuTemps" type="Sprite3D" parent="Tableaux" unique_id=997634528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.6, 0.27)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("3_manif")
+
+[node name="ProjecteurSalleDuTemps" type="SpotLight3D" parent="Tableaux" unique_id=1581263196]
+transform = Transform3D(1, 0, 0, 0, 0.60066, 0.79951, 0, -0.79951, 0.60066, -15, 6.5, 3.2)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauTrouBlanc" type="Sprite3D" parent="Tableaux" unique_id=997712761]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.73, 2.6, 5)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("4_fix")
+
+[node name="ProjecteurTrouBlanc" type="SpotLight3D" parent="Tableaux" unique_id=1463651995]
+transform = Transform3D(0, -0.79951, 0.60066, 0, 0.60066, 0.79951, -1, 0, 0, -16.8, 6.5, 5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauPuce" type="Sprite3D" parent="Tableaux" unique_id=1324770972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.6, 0.27)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("5_salle")
+
+[node name="ProjecteurPuce" type="SpotLight3D" parent="Tableaux" unique_id=459174702]
+transform = Transform3D(1, 0, 0, 0, 0.60066, 0.79951, 0, -0.79951, 0.60066, -5, 6.5, 3.2)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauImplantOeil" type="Sprite3D" parent="Tableaux" unique_id=1457710030]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 2.6, 9.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("6_portrait")
+
+[node name="ProjecteurImplantOeil" type="SpotLight3D" parent="Tableaux" unique_id=600831200]
+transform = Transform3D(-1, 0, 0, 0, 0.60066, 0.79951, 0, 0.79951, -0.60066, -5, 6.5, 6.8)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauAscenseurSpatial" type="Sprite3D" parent="Tableaux" unique_id=977324116]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.73, 2.6, 5)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("7_rsa")
+
+[node name="ProjecteurAscenseurSpatial" type="SpotLight3D" parent="Tableaux" unique_id=1216735496]
+transform = Transform3D(0, 0.79951, -0.60066, 0, 0.60066, 0.79951, 1, 0, 0, 6.8, 6.5, 5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauSphereDyson" type="Sprite3D" parent="Tableaux" unique_id=1263876028]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 2.6, 9.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("8_machine")
+
+[node name="ProjecteurSphereDyson" type="SpotLight3D" parent="Tableaux" unique_id=1606705061]
+transform = Transform3D(-1, 0, 0, 0, 0.60066, 0.79951, 0, 0.79951, -0.60066, 5, 6.5, 6.8)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauSingularite" type="Sprite3D" parent="Tableaux" unique_id=252061010]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.73, 2.6, -5)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("10_wifi")
+
+[node name="ProjecteurSingularite" type="SpotLight3D" parent="Tableaux" unique_id=769985799]
+transform = Transform3D(0, -0.79951, 0.60066, 0, 0.60066, 0.79951, -1, 0, 0, -6.8, 6.5, -5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauTraducteur" type="Sprite3D" parent="Tableaux" unique_id=1033270080]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 2.6, -0.27)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("11_voiture")
+
+[node name="ProjecteurTraducteur" type="SpotLight3D" parent="Tableaux" unique_id=628817346]
+transform = Transform3D(-1, 0, 0, 0, 0.60066, 0.79951, 0, 0.79951, -0.60066, -5, 6.5, -3.2)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauVoyageInterstellaire" type="Sprite3D" parent="Tableaux" unique_id=1816087198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.6, -19.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("12_pc")
+
+[node name="ProjecteurVoyageInterstellaire" type="SpotLight3D" parent="Tableaux" unique_id=642730241]
+transform = Transform3D(1, 0, 0, 0, 0.60066, 0.79951, 0, -0.79951, 0.60066, -5, 6.5, -16.8)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauVieExtraterrestre" type="Sprite3D" parent="Tableaux" unique_id=799878127]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.27, 2.6, -15)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("13_cle")
+
+[node name="ProjecteurVieExtraterrestre" type="SpotLight3D" parent="Tableaux" unique_id=523729283]
+transform = Transform3D(0, 0.79951, -0.60066, 0, 0.60066, 0.79951, 1, 0, 0, -3.2, 6.5, -15)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauMeteo" type="Sprite3D" parent="Tableaux" unique_id=953600858]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.73, 2.6, -15)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("14_texte")
+
+[node name="ProjecteurMeteo" type="SpotLight3D" parent="Tableaux" unique_id=506973007]
+transform = Transform3D(0, -0.79951, 0.60066, 0, 0.60066, 0.79951, -1, 0, 0, -16.8, 6.5, -15)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauAntigravite" type="Sprite3D" parent="Tableaux" unique_id=814699869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.6, -19.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("15_cerveau")
+
+[node name="ProjecteurAntigravite" type="SpotLight3D" parent="Tableaux" unique_id=497243307]
+transform = Transform3D(1, 0, 0, 0, 0.60066, 0.79951, 0, -0.79951, 0.60066, -15, 6.5, -16.8)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="ProjecteurRoue" type="SpotLight3D" parent="Tableaux" unique_id=1007300651]
+transform = Transform3D(1, 0, 0, 0, 0.59934, 0.80049, 0, -0.80049, 0.59934, 5, 6.5, -6.8)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauChatTartine" type="Sprite3D" parent="Tableaux" unique_id=332643717]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -10.27, 2.6, 15)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("20_chat")
+
+[node name="ProjecteurChatTartine" type="SpotLight3D" parent="Tableaux" unique_id=1096544189]
+transform = Transform3D(0, 0.8291, -0.55911, 0, 0.55911, 0.8291, 1, 0, 0, -12.9, 6.5, 15)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauChaussettes" type="Sprite3D" parent="Tableaux" unique_id=1294775255]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 2.6, -0.27)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("23_chaussettes")
+
+[node name="ProjecteurChaussettes" type="SpotLight3D" parent="Tableaux" unique_id=971933420]
+transform = Transform3D(-1, 0, 0, 0, 0.60066, 0.79951, 0, 0.79951, -0.60066, -15, 6.5, -3.2)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauFrigo" type="Sprite3D" parent="Tableaux" unique_id=1471404309]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -10.27, 2.6, -5)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("24_frigo")
+
+[node name="ProjecteurFrigo" type="SpotLight3D" parent="Tableaux" unique_id=808198391]
+transform = Transform3D(0, 0.8291, -0.55911, 0, 0.55911, 0.8291, 1, 0, 0, -12.9, 6.5, -5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauPansement" type="Sprite3D" parent="Tableaux" unique_id=1366987544]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.73, 2.6, 5)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("27_pansement")
+
+[node name="ProjecteurPansement" type="SpotLight3D" parent="Tableaux" unique_id=1798946534]
+transform = Transform3D(0, 0.80246, -0.5967, 0, 0.5967, 0.80246, 1, 0, 0, 16.83, 6.5, 5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauOrganes" type="Sprite3D" parent="Tableaux" unique_id=704367867]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.27, 2.6, 5)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("28_organes")
+
+[node name="ProjecteurOrganes" type="SpotLight3D" parent="Tableaux" unique_id=1998224041]
+transform = Transform3D(0, -0.80246, 0.5967, 0, 0.5967, 0.80246, -1, 0, 0, 13.17, 6.5, 5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauFermeVerticale" type="Sprite3D" parent="Tableaux" unique_id=1057508337]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 2.6, 19.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("29_fermeverticale")
+
+[node name="ProjecteurFermeVerticale" type="SpotLight3D" parent="Tableaux" unique_id=191444587]
+transform = Transform3D(-1, 0, 0, 0, 0.5967, 0.80246, 0, 0.80246, -0.5967, 15, 6.5, 16.83)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauImprimanteRepas" type="Sprite3D" parent="Tableaux" unique_id=1272089096]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.73, 2.6, 15)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("30_imprimanterepas")
+
+[node name="ProjecteurImprimanteRepas" type="SpotLight3D" parent="Tableaux" unique_id=1229154592]
+transform = Transform3D(0, 0.80246, -0.5967, 0, 0.5967, 0.80246, 1, 0, 0, 16.83, 6.5, 15)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauRouteSolaire" type="Sprite3D" parent="Tableaux" unique_id=1001310463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.6, 10.27)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("31_routesolaire")
+
+[node name="ProjecteurRouteSolaire" type="SpotLight3D" parent="Tableaux" unique_id=377221411]
+transform = Transform3D(1, 0, 0, 0, 0.5967, 0.80246, 0, -0.80246, 0.5967, 5, 6.5, 13.17)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauVilleSousMarine" type="Sprite3D" parent="Tableaux" unique_id=1640660112]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 2.6, 19.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("32_villesousmarine")
+
+[node name="ProjecteurVilleSousMarine" type="SpotLight3D" parent="Tableaux" unique_id=1512365324]
+transform = Transform3D(-1, 0, 0, 0, 0.5967, 0.80246, 0, 0.80246, -0.5967, 5, 6.5, 16.83)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauAspirateurCO2" type="Sprite3D" parent="Tableaux" unique_id=1831904672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.6, 10.27)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("33_aspirateurco2")
+
+[node name="ProjecteurAspirateurCO2" type="SpotLight3D" parent="Tableaux" unique_id=1666430179]
+transform = Transform3D(1, 0, 0, 0, 0.5967, 0.80246, 0, -0.80246, 0.5967, -5, 6.5, 13.17)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauBacterie" type="Sprite3D" parent="Tableaux" unique_id=905208350]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.73, 2.6, 15)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("34_bacterie")
+
+[node name="ProjecteurBacterie" type="SpotLight3D" parent="Tableaux" unique_id=962955510]
+transform = Transform3D(0, -0.80246, 0.5967, 0, 0.5967, 0.80246, -1, 0, 0, -6.83, 6.5, 15)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauRobotDomestique" type="Sprite3D" parent="Tableaux" unique_id=476899540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.6, -19.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("35_robotdomestique")
+
+[node name="ProjecteurRobotDomestique" type="SpotLight3D" parent="Tableaux" unique_id=1114179527]
+transform = Transform3D(1, 0, 0, 0, 0.5967, 0.80246, 0, -0.80246, 0.5967, 15, 6.5, -16.83)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauExosquelette" type="Sprite3D" parent="Tableaux" unique_id=1158832264]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.73, 2.6, -15)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("36_exosquelette")
+
+[node name="ProjecteurExosquelette" type="SpotLight3D" parent="Tableaux" unique_id=947737251]
+transform = Transform3D(0, 0.80246, -0.5967, 0, 0.5967, 0.80246, 1, 0, 0, 16.83, 6.5, -15)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauRealiteVirtuelle" type="Sprite3D" parent="Tableaux" unique_id=205658478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.6, -19.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("37_realitevirtuelle")
+
+[node name="ProjecteurRealiteVirtuelle" type="SpotLight3D" parent="Tableaux" unique_id=1836696608]
+transform = Transform3D(1, 0, 0, 0, 0.5967, 0.80246, 0, -0.80246, 0.5967, 5, 6.5, -16.83)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauConcertHolo" type="Sprite3D" parent="Tableaux" unique_id=1531865872]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.27, 2.6, -15)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("38_concertholo")
+
+[node name="ProjecteurConcertHolo" type="SpotLight3D" parent="Tableaux" unique_id=1684907807]
+transform = Transform3D(0, -0.80246, 0.5967, 0, 0.5967, 0.80246, -1, 0, 0, 3.17, 6.5, -15)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 25.0
+
+[node name="TableauRoue" type="Sprite3D" parent="Tableaux" unique_id=550508040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.6, -9.73)
+pixel_size = 0.00375
+shaded = true
+texture_filter = 2
+texture = ExtResource("39_roue")
+
+[node name="Velo" parent="." unique_id=1618033988 instance=ExtResource("2_velo")]
+transform = Transform3D(0, -0.3473, 1.96962, 0, 1.96962, 0.3473, -2, 0, 0, -18.97, 0, 13.5)
+script = ExtResource("42_produit")
+
+[node name="Portail" type="Node3D" parent="." unique_id=515205767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -5)
+
+[node name="FauxMur" type="MeshInstance3D" parent="Portail" unique_id=689580873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+mesh = SubResource("MeshFauxMur")
+
+[node name="VortexAvant" type="MeshInstance3D" parent="Portail" unique_id=445864875]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.265, 2, 0)
+mesh = SubResource("MeshVortex")
+surface_material_override/0 = SubResource("MatVortex")
+
+[node name="CadreAvant" type="Sprite3D" parent="Portail" unique_id=375253256]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.275, 2, 0)
+pixel_size = 0.00195
+texture_filter = 2
+texture = ExtResource("17_portail")
+
+[node name="VortexArriere" type="MeshInstance3D" parent="Portail" unique_id=1305216238]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.265, 2, 0)
+mesh = SubResource("MeshVortex")
+surface_material_override/0 = SubResource("MatVortex")
+
+[node name="CadreArriere" type="Sprite3D" parent="Portail" unique_id=1622025886]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.275, 2, 0)
+pixel_size = 0.00195
+texture_filter = 2
+texture = ExtResource("17_portail")
+
+[node name="Lueur" type="OmniLight3D" parent="Portail" unique_id=329372715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 2, 0)
+light_color = Color(0.35, 0.6, 1, 1)
+light_energy = 2.5
+
+[node name="Visite" type="Node" parent="." unique_id=355808012]
+script = ExtResource("18_visite")
+
+[node name="Casino" type="Node3D" parent="." unique_id=786087736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -5)
+
+[node name="Sol" type="MeshInstance3D" parent="Casino" unique_id=1179144365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+mesh = SubResource("CSol")
+surface_material_override/0 = SubResource("MatGrille")
+
+[node name="Plafond" type="MeshInstance3D" parent="Casino" unique_id=1199130909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.995, 0)
+mesh = SubResource("CBox_9500_10_9500")
+surface_material_override/0 = SubResource("MatCasinoMur")
+
+[node name="MurNord" type="MeshInstance3D" parent="Casino" unique_id=1489847499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -4.745)
+mesh = SubResource("CBox_9500_7000_10")
+surface_material_override/0 = SubResource("MatCasinoMur")
+
+[node name="MurSud" type="MeshInstance3D" parent="Casino" unique_id=1946837192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 4.745)
+mesh = SubResource("CBox_9500_7000_10")
+surface_material_override/0 = SubResource("MatCasinoMur")
+
+[node name="MurEst" type="MeshInstance3D" parent="Casino" unique_id=320410946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.745, 3.5, 0)
+mesh = SubResource("CBox_10_7000_9500")
+surface_material_override/0 = SubResource("MatCasinoMur")
+
+[node name="MurOuest" type="MeshInstance3D" parent="Casino" unique_id=1998632805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.745, 3.5, 0)
+mesh = SubResource("CBox_10_7000_9500")
+surface_material_override/0 = SubResource("MatCasinoMur")
+
+[node name="NeonBasEst" type="MeshInstance3D" parent="Casino" unique_id=1434626946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.72, 1, 0)
+mesh = SubResource("CBox_20_40_9400")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="NeonBasOuestG" type="MeshInstance3D" parent="Casino" unique_id=1295201396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.72, 1, -2.95)
+mesh = SubResource("CBox_20_40_3500")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="NeonBasOuestD" type="MeshInstance3D" parent="Casino" unique_id=1003263729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.72, 1, 2.95)
+mesh = SubResource("CBox_20_40_3500")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="NeonHautNord" type="MeshInstance3D" parent="Casino" unique_id=1782281530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -4.72)
+mesh = SubResource("CBox_9400_40_20")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="NeonHautSud" type="MeshInstance3D" parent="Casino" unique_id=1329582151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 4.72)
+mesh = SubResource("CBox_9400_40_20")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="NeonHautOuest" type="MeshInstance3D" parent="Casino" unique_id=1909043942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.72, 4.2, 0)
+mesh = SubResource("CBox_20_40_9400")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="NeonCoin1" type="MeshInstance3D" parent="Casino" unique_id=1668820540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 3.5, -4.7)
+mesh = SubResource("CBox_40_7000_40")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="NeonCoin2" type="MeshInstance3D" parent="Casino" unique_id=1767676916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 3.5, -4.7)
+mesh = SubResource("CBox_40_7000_40")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="NeonCoin3" type="MeshInstance3D" parent="Casino" unique_id=1749515103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 3.5, 4.7)
+mesh = SubResource("CBox_40_7000_40")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="NeonCoin4" type="MeshInstance3D" parent="Casino" unique_id=1154209172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 3.5, 4.7)
+mesh = SubResource("CBox_40_7000_40")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="TableHolo" type="StaticBody3D" parent="Casino" unique_id=1712815966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 0)
+script = ExtResource("19_casino")
+roulette = NodePath("../Roulette")
+robot = NodePath("../NOVA")
+ecran = NodePath("../Ecran/Score")
+
+[node name="Pied" type="MeshInstance3D" parent="Casino/TableHolo" unique_id=1760161149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+mesh = SubResource("CCyl_450_650_850")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Plateau" type="MeshInstance3D" parent="Casino/TableHolo" unique_id=1359543923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
+mesh = SubResource("CCyl_1400_1400_80")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Anneau" type="MeshInstance3D" parent="Casino/TableHolo" unique_id=1047244293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+mesh = SubResource("CTor_1340_1420")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="Holo" type="MeshInstance3D" parent="Casino/TableHolo" unique_id=615254513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
+mesh = SubResource("CCyl_1300_1300_10")
+surface_material_override/0 = SubResource("MatHolo")
+
+[node name="Jetons1" type="MeshInstance3D" parent="Casino/TableHolo" unique_id=105443529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.98, 0.45)
+mesh = SubResource("CCyl_70_70_100")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="Jetons2" type="MeshInstance3D" parent="Casino/TableHolo" unique_id=1418993654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1, -0.6)
+mesh = SubResource("CCyl_70_70_140")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="Jetons3" type="MeshInstance3D" parent="Casino/TableHolo" unique_id=273352760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.96, -0.05)
+mesh = SubResource("CCyl_70_70_60")
+surface_material_override/0 = SubResource("MatNeonJaune")
+
+[node name="Jetons4" type="MeshInstance3D" parent="Casino/TableHolo" unique_id=337804922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.99, 0.85)
+mesh = SubResource("CCyl_70_70_120")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="Collision" type="CollisionShape3D" parent="Casino/TableHolo" unique_id=716843656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("ShapeTable")
+
+[node name="CollisionNova" type="CollisionShape3D" parent="Casino/TableHolo" unique_id=1853981654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.1, 0)
+shape = SubResource("ShapeNova")
+
+[node name="Roulette" type="Node3D" parent="Casino" unique_id=310564253]
+transform = Transform3D(0.93937, -0.3429, 0, 0.3429, 0.93937, 0, 0, 0, 1, 0.3, 2.3, 0)
+
+[node name="Anneau" type="MeshInstance3D" parent="Casino/Roulette" unique_id=1065626409]
+mesh = SubResource("CTor_550_620")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="AnneauInterieur" type="MeshInstance3D" parent="Casino/Roulette" unique_id=124672076]
+mesh = SubResource("CTor_280_330")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="Disque" type="MeshInstance3D" parent="Casino/Roulette" unique_id=1849689547]
+mesh = SubResource("CCyl_550_550_10")
+surface_material_override/0 = SubResource("MatHolo")
+
+[node name="Rayon1" type="MeshInstance3D" parent="Casino/Roulette" unique_id=1571408688]
+mesh = SubResource("CBox_1100_15_30")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="Rayon2" type="MeshInstance3D" parent="Casino/Roulette" unique_id=1152882747]
+transform = Transform3D(0.70711, 0, 0.70711, 0, 1, 0, -0.70711, 0, 0.70711, 0, 0, 0)
+mesh = SubResource("CBox_1100_15_30")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="Rayon3" type="MeshInstance3D" parent="Casino/Roulette" unique_id=1558976648]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("CBox_1100_15_30")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="Rayon4" type="MeshInstance3D" parent="Casino/Roulette" unique_id=774810503]
+transform = Transform3D(-0.70711, 0, 0.70711, 0, 1, 0, -0.70711, 0, -0.70711, 0, 0, 0)
+mesh = SubResource("CBox_1100_15_30")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="Bille" type="MeshInstance3D" parent="Casino/Roulette" unique_id=551454016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.04, 0)
+mesh = SubResource("CSph_50")
+surface_material_override/0 = SubResource("MatNeonJaune")
+
+[node name="LueurTable" type="OmniLight3D" parent="Casino" unique_id=953017878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.6, 0)
+light_color = Color(0.3, 0.9, 1, 1)
+light_energy = 1.5
+omni_range = 4.5
+
+[node name="NOVA" type="Node3D" parent="Casino" unique_id=640120286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 0)
+
+[node name="Socle" type="MeshInstance3D" parent="Casino/NOVA" unique_id=846589540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("CCyl_220_300_100")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="Corps" type="MeshInstance3D" parent="Casino/NOVA" unique_id=865870089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CCap_320_1100")
+surface_material_override/0 = SubResource("MatRobot")
+
+[node name="Ceinture" type="MeshInstance3D" parent="Casino/NOVA" unique_id=1829016176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("CTor_300_360")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="Tete" type="MeshInstance3D" parent="Casino/NOVA" unique_id=908193637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)
+mesh = SubResource("CBox_450_360_500")
+surface_material_override/0 = SubResource("MatRobot")
+
+[node name="Visiere" type="MeshInstance3D" parent="Casino/NOVA" unique_id=1701958196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.235, 1.8, 0)
+mesh = SubResource("CBox_20_100_380")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="Antenne" type="MeshInstance3D" parent="Casino/NOVA" unique_id=1202920858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0)
+mesh = SubResource("CCyl_12_12_250")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="BoutAntenne" type="MeshInstance3D" parent="Casino/NOVA" unique_id=1469487814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.22, 0)
+mesh = SubResource("CSph_45")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="BrasG" type="MeshInstance3D" parent="Casino/NOVA" unique_id=263895737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.05, -0.42)
+mesh = SubResource("CCap_70_700")
+surface_material_override/0 = SubResource("MatRobot")
+
+[node name="BrasD" type="MeshInstance3D" parent="Casino/NOVA" unique_id=1652871148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.05, 0.42)
+mesh = SubResource("CCap_70_700")
+surface_material_override/0 = SubResource("MatRobot")
+
+[node name="Lueur" type="OmniLight3D" parent="Casino/NOVA" unique_id=830991786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+light_color = Color(0.3, 0.9, 1, 1)
+omni_range = 1.5
+
+[node name="Ecran" type="Node3D" parent="Casino" unique_id=292554048]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.6, 4.3, 0)
+
+[node name="Fond" type="MeshInstance3D" parent="Casino/Ecran" unique_id=1297115911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03)
+mesh = SubResource("CBox_3600_1500_40")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="CadreHaut" type="MeshInstance3D" parent="Casino/Ecran" unique_id=1255485198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.77, 0)
+mesh = SubResource("CBox_3700_50_30")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="CadreBas" type="MeshInstance3D" parent="Casino/Ecran" unique_id=727326944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.77, 0)
+mesh = SubResource("CBox_3700_50_30")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="CadreG" type="MeshInstance3D" parent="Casino/Ecran" unique_id=717620462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.83, 0, 0)
+mesh = SubResource("CBox_50_1600_30")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="CadreD" type="MeshInstance3D" parent="Casino/Ecran" unique_id=1082361665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.83, 0, 0)
+mesh = SubResource("CBox_50_1600_30")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="Titre" type="Label3D" parent="Casino/Ecran" unique_id=402555436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+pixel_size = 0.009
+modulate = Color(1, 0.35, 0.9, 1)
+text = "JACKPOT"
+font_size = 64
+outline_size = 0
+
+[node name="Score" type="Label3D" parent="Casino/Ecran" unique_id=1982215314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38, 0)
+pixel_size = 0.006
+modulate = Color(0.35, 0.95, 1, 1)
+text = "VOUS : 0     NOVA : 10"
+outline_size = 0
+
+[node name="LueurEcran" type="OmniLight3D" parent="Casino/Ecran" unique_id=1484686813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.8)
+light_color = Color(1, 0.3, 0.9, 1)
+light_energy = 1.2
+omni_range = 4.0
+
+[node name="NeonBasNordG" type="MeshInstance3D" parent="Casino" unique_id=1625674451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1, -4.72)
+mesh = SubResource("CBox_3500_40_20")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="NeonBasNordD" type="MeshInstance3D" parent="Casino" unique_id=1055490275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 1, -4.72)
+mesh = SubResource("CBox_3500_40_20")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="NeonBasSudG" type="MeshInstance3D" parent="Casino" unique_id=527537374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1, 4.72)
+mesh = SubResource("CBox_3500_40_20")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="NeonBasSudD" type="MeshInstance3D" parent="Casino" unique_id=683073568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 1, 4.72)
+mesh = SubResource("CBox_3500_40_20")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="NeonHautEstG" type="MeshInstance3D" parent="Casino" unique_id=1834860223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.72, 4.2, -3.325)
+mesh = SubResource("CBox_20_40_2750")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="NeonHautEstD" type="MeshInstance3D" parent="Casino" unique_id=1166082200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.72, 4.2, 3.325)
+mesh = SubResource("CBox_20_40_2750")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="Portail2" type="Node3D" parent="." unique_id=1240643820]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15, 0, 0)
+
+[node name="FauxMur" type="MeshInstance3D" parent="Portail2" unique_id=797465385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+mesh = SubResource("MeshFauxMur")
+
+[node name="VortexAvant" type="MeshInstance3D" parent="Portail2" unique_id=1102428898]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.265, 2, 0)
+mesh = SubResource("MeshVortex")
+surface_material_override/0 = SubResource("MatVortex")
+
+[node name="CadreAvant" type="Sprite3D" parent="Portail2" unique_id=938403232]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.275, 2, 0)
+pixel_size = 0.00195
+texture_filter = 2
+texture = ExtResource("17_portail")
+
+[node name="VortexArriere" type="MeshInstance3D" parent="Portail2" unique_id=242569217]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.265, 2, 0)
+mesh = SubResource("MeshVortex")
+surface_material_override/0 = SubResource("MatVortex")
+
+[node name="CadreArriere" type="Sprite3D" parent="Portail2" unique_id=998479773]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.275, 2, 0)
+pixel_size = 0.00195
+texture_filter = 2
+texture = ExtResource("17_portail")
+
+[node name="Lueur" type="OmniLight3D" parent="Portail2" unique_id=1005729081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 2, 0)
+light_color = Color(0.35, 0.6, 1, 1)
+light_energy = 2.5
+
+[node name="Portail3" type="Node3D" parent="." unique_id=1263642830]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15, 0, -10)
+
+[node name="FauxMur" type="MeshInstance3D" parent="Portail3" unique_id=1298595064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+mesh = SubResource("MeshFauxMur")
+
+[node name="VortexAvant" type="MeshInstance3D" parent="Portail3" unique_id=1960327084]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.265, 2, 0)
+mesh = SubResource("MeshVortex")
+surface_material_override/0 = SubResource("MatVortex")
+
+[node name="CadreAvant" type="Sprite3D" parent="Portail3" unique_id=167819585]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.275, 2, 0)
+pixel_size = 0.00195
+texture_filter = 2
+texture = ExtResource("17_portail")
+
+[node name="VortexArriere" type="MeshInstance3D" parent="Portail3" unique_id=1174600569]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.265, 2, 0)
+mesh = SubResource("MeshVortex")
+surface_material_override/0 = SubResource("MatVortex")
+
+[node name="CadreArriere" type="Sprite3D" parent="Portail3" unique_id=1262561887]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.275, 2, 0)
+pixel_size = 0.00195
+texture_filter = 2
+texture = ExtResource("17_portail")
+
+[node name="Lueur" type="OmniLight3D" parent="Portail3" unique_id=1106235757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 2, 0)
+light_color = Color(0.35, 0.6, 1, 1)
+light_energy = 2.5
+
+[node name="SalleTemps" type="Node3D" parent="." unique_id=1646385522]
+
+[node name="MurNord" type="MeshInstance3D" parent="SalleTemps" unique_id=1160515016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3.5, 0.255)
+mesh = SubResource("SBox_9500_7000_10")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurOuest" type="MeshInstance3D" parent="SalleTemps" unique_id=1139041479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.745, 3.5, 5)
+mesh = SubResource("SBox_10_7000_9500")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurSudG" type="MeshInstance3D" parent="SalleTemps" unique_id=478808519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.875, 3.5, 9.745)
+mesh = SubResource("SBox_3750_7000_10")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurSudD" type="MeshInstance3D" parent="SalleTemps" unique_id=1698268758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.125, 3.5, 9.745)
+mesh = SubResource("SBox_3750_7000_10")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurSudHaut" type="MeshInstance3D" parent="SalleTemps" unique_id=469642284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, 9.745)
+mesh = SubResource("SBox_2000_4000_10")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurEstG" type="MeshInstance3D" parent="SalleTemps" unique_id=1593342525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.255, 3.5, 2.125)
+mesh = SubResource("SBox_10_7000_3750")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurEstD" type="MeshInstance3D" parent="SalleTemps" unique_id=1924474652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.255, 3.5, 7.875)
+mesh = SubResource("SBox_10_7000_3750")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="MurEstHaut" type="MeshInstance3D" parent="SalleTemps" unique_id=977855310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.255, 5, 5)
+mesh = SubResource("SBox_10_4000_2000")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="Plafond" type="MeshInstance3D" parent="SalleTemps" unique_id=1217250806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.99, 5)
+mesh = SubResource("SPlafond")
+surface_material_override/0 = SubResource("MatEspace")
+
+[node name="PortailInterspatial" type="StaticBody3D" parent="SalleTemps" unique_id=1238799394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.3, 0, 5.4)
+
+[node name="Collision" type="CollisionShape3D" parent="SalleTemps/PortailInterspatial" unique_id=394268386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("ShapeSocleTemps")
+
+[node name="Socle" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial" unique_id=718807803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("SCyl_900_1100_600")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="AnneauSocle" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial" unique_id=784038658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+mesh = SubResource("STor_860_940")
+surface_material_override/0 = SubResource("MatNeonCyan")
+
+[node name="AnneauSol" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial" unique_id=1649942162]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("STor_1600_1660")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="TrouNoir" type="Node3D" parent="SalleTemps/PortailInterspatial" unique_id=1239797181]
+transform = Transform3D(0.93937, -0.3429, 0, 0.3429, 0.93937, 0, 0, 0, 1, -0.9, 1.5, 0)
+
+[node name="Horizon" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouNoir" unique_id=958195399]
+mesh = SubResource("SSph_300")
+surface_material_override/0 = SubResource("MatNoirAbsolu")
+
+[node name="Disque" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouNoir" unique_id=1836694428]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("STor_400_800")
+surface_material_override/0 = SubResource("MatDisqueOrange")
+script = ExtResource("21_rotation")
+vitesse = 1.5
+
+[node name="Halo" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouNoir" unique_id=1104351565]
+mesh = SubResource("SSph_550")
+surface_material_override/0 = SubResource("MatHaloOrange")
+
+[node name="Lueur" type="OmniLight3D" parent="SalleTemps/PortailInterspatial/TrouNoir" unique_id=954374992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 1.2
+omni_range = 3.0
+
+[node name="TrouBlanc" type="Node3D" parent="SalleTemps/PortailInterspatial" unique_id=1862604175]
+transform = Transform3D(0.93937, 0.3429, 0, -0.3429, 0.93937, 0, 0, 0, 1, 0.9, 1.5, 0)
+
+[node name="Coeur" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouBlanc" unique_id=1169795838]
+mesh = SubResource("SSph_250")
+surface_material_override/0 = SubResource("MatBlanc")
+
+[node name="Disque" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouBlanc" unique_id=1241568695]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("STor_350_650")
+surface_material_override/0 = SubResource("MatDisqueBleu")
+script = ExtResource("21_rotation")
+vitesse = -1.5
+
+[node name="Halo" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/TrouBlanc" unique_id=583760554]
+mesh = SubResource("SSph_500")
+surface_material_override/0 = SubResource("MatHaloBlanc")
+
+[node name="Lueur" type="OmniLight3D" parent="SalleTemps/PortailInterspatial/TrouBlanc" unique_id=647421291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(0.85, 0.9, 1, 1)
+light_energy = 1.5
+omni_range = 4.0
+
+[node name="Tunnel" type="Node3D" parent="SalleTemps/PortailInterspatial" unique_id=1493595902]
+script = ExtResource("22_tunnel")
+depart = Vector3(-0.9, 1.5, 0)
+arrivee = Vector3(0.9, 1.5, 0)
+hauteur = 0.7
+
+[node name="Anneau1" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=166465387]
+transform = Transform3D(0.44562, 0.89522, 0, -0.89522, 0.44562, 0, 0, 0, 1, -0.576, 1.70664, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau2" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=1199578187]
+transform = Transform3D(0.31496, 0.9491, 0, -0.9491, 0.31496, 0, 0, 0, 1, -0.384, 1.78628, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau3" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=314021998]
+transform = Transform3D(0.16369, 0.98651, 0, -0.98651, 0.16369, 0, 0, 0, 1, -0.192, 1.83407, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau4" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=1168599515]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1.85, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau5" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=496222867]
+transform = Transform3D(-0.16369, 0.98651, 0, -0.98651, -0.16369, 0, 0, 0, 1, 0.192, 1.83407, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau6" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=518416569]
+transform = Transform3D(-0.31496, 0.9491, 0, -0.9491, -0.31496, 0, 0, 0, 1, 0.384, 1.78628, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="Anneau7" type="MeshInstance3D" parent="SalleTemps/PortailInterspatial/Tunnel" unique_id=170394400]
+transform = Transform3D(-0.44562, 0.89522, 0, -0.89522, -0.44562, 0, 0, 0, 1, 0.576, 1.70664, 0)
+mesh = SubResource("STor_100_130")
+surface_material_override/0 = SubResource("MatTunnel")
+
+[node name="ScanHitbox" type="Area3D" parent="SalleTemps/PortailInterspatial" unique_id=241943494]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/artwork_id = "portail_interspatial"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SalleTemps/PortailInterspatial/ScanHitbox" unique_id=815528687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("ShapeScanPortail")
+
+[node name="HorlogeAcceleree" type="Node3D" parent="SalleTemps" unique_id=1330006668]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -10.3, 5, 5)
+
+[node name="Cadran" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=612096612]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("SCyl_800_800_40")
+surface_material_override/0 = SubResource("MatCadran")
+
+[node name="Bord" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=142035076]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.01)
+mesh = SubResource("STor_780_860")
+surface_material_override/0 = SubResource("MatLaiton")
+
+[node name="Graduation1" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1861784468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation2" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1335204523]
+transform = Transform3D(0.86603, 0.5, 0, -0.5, 0.86603, 0, 0, 0, 1, 0.33, 0.57158, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation3" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=319371094]
+transform = Transform3D(0.5, 0.86603, 0, -0.86603, 0.5, 0, 0, 0, 1, 0.57158, 0.33, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation4" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1582578458]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.66, 0, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation5" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=944840927]
+transform = Transform3D(-0.5, 0.86603, 0, -0.86603, -0.5, 0, 0, 0, 1, 0.57158, -0.33, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation6" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=710391765]
+transform = Transform3D(-0.86603, 0.5, 0, -0.5, -0.86603, 0, 0, 0, 1, 0.33, -0.57158, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation7" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=644570899]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 0, -0.66, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation8" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1286910463]
+transform = Transform3D(-0.86603, -0.5, 0, 0.5, -0.86603, 0, 0, 0, 1, -0.33, -0.57158, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation9" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1516340764]
+transform = Transform3D(-0.5, -0.86603, 0, 0.86603, -0.5, 0, 0, 0, 1, -0.57158, -0.33, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation10" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1968418366]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.66, 0, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation11" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1725165684]
+transform = Transform3D(0.5, -0.86603, 0, 0.86603, 0.5, 0, 0, 0, 1, -0.57158, 0.33, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="Graduation12" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1750093406]
+transform = Transform3D(0.86603, -0.5, 0, 0.5, 0.86603, 0, 0, 0, 1, -0.33, 0.57158, 0.03)
+mesh = SubResource("SBox_40_120_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="AiguilleHeures" type="Node3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1314255098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+script = ExtResource("21_rotation")
+axe = Vector3(0, 0, 1)
+vitesse = -1.0
+
+[node name="Barre" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree/AiguilleHeures" unique_id=728044117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("SBox_60_400_20")
+surface_material_override/0 = SubResource("MatMetalSombre")
+
+[node name="AiguilleMinutes" type="Node3D" parent="SalleTemps/HorlogeAcceleree" unique_id=1401173133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
+script = ExtResource("21_rotation")
+axe = Vector3(0, 0, 1)
+vitesse = -8.0
+
+[node name="Barre" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree/AiguilleMinutes" unique_id=256076167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+mesh = SubResource("SBox_40_620_20")
+surface_material_override/0 = SubResource("MatNeonRose")
+
+[node name="Centre" type="MeshInstance3D" parent="SalleTemps/HorlogeAcceleree" unique_id=257068724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09)
+mesh = SubResource("SSph_50")
+surface_material_override/0 = SubResource("MatLaiton")
+
+[node name="ChronoScanHUD" parent="." unique_id=324626015 instance=ExtResource("20_chronoscan")]
+
+[node name="Barrieres" type="Node3D" parent="." unique_id=1441915845]
+
+[node name="BarriereSalleDuTemps" parent="Barrieres" unique_id=1548586803 instance=ExtResource("25_barriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 1.57)
+
+[node name="BarriereTrouBlanc" parent="Barrieres" unique_id=347790828 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.43, 0, 5)
+
+[node name="BarrierePuce" parent="Barrieres" unique_id=853311477 instance=ExtResource("25_barriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1.57)
+
+[node name="BarriereImplantOeil" parent="Barrieres" unique_id=141083426 instance=ExtResource("25_barriere")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 0, 8.43)
+
+[node name="BarriereAscenseurSpatial" parent="Barrieres" unique_id=1915545841 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.43, 0, 5)
+
+[node name="BarriereSphereDyson" parent="Barrieres" unique_id=690221096 instance=ExtResource("25_barriere")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 0, 8.43)
+
+[node name="BarriereSingularite" parent="Barrieres" unique_id=1237534595 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.43, 0, -5)
+
+[node name="BarriereTraducteur" parent="Barrieres" unique_id=1219565377 instance=ExtResource("25_barriere")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 0, -1.57)
+
+[node name="BarriereVoyageInterstellaire" parent="Barrieres" unique_id=1600921248 instance=ExtResource("25_barriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -18.43)
+
+[node name="BarriereVieExtraterrestre" parent="Barrieres" unique_id=1528279468 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.57, 0, -15)
+
+[node name="BarriereMeteo" parent="Barrieres" unique_id=1752404347 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.43, 0, -15)
+
+[node name="BarriereAntigravite" parent="Barrieres" unique_id=1099697255 instance=ExtResource("25_barriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -18.43)
+
+[node name="BarriereChatTartine" parent="Barrieres" unique_id=1671546260 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.57, 0, 15)
+
+[node name="BarriereChaussettes" parent="Barrieres" unique_id=623283800 instance=ExtResource("25_barriere")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 0, -1.57)
+
+[node name="BarriereFrigo" parent="Barrieres" unique_id=1207163893 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.57, 0, -5)
+
+[node name="BarrierePansement" parent="Barrieres" unique_id=1028506757 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.43, 0, 5)
+
+[node name="BarriereOrganes" parent="Barrieres" unique_id=1499463516 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 11.57, 0, 5)
+
+[node name="BarriereFermeVerticale" parent="Barrieres" unique_id=644490600 instance=ExtResource("25_barriere")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 0, 18.43)
+
+[node name="BarriereImprimanteRepas" parent="Barrieres" unique_id=1483512885 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.43, 0, 15)
+
+[node name="BarriereRouteSolaire" parent="Barrieres" unique_id=1899675665 instance=ExtResource("25_barriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 11.57)
+
+[node name="BarriereVilleSousMarine" parent="Barrieres" unique_id=1713543614 instance=ExtResource("25_barriere")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 0, 18.43)
+
+[node name="BarriereAspirateurCO2" parent="Barrieres" unique_id=1468939086 instance=ExtResource("25_barriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 11.57)
+
+[node name="BarriereBacterie" parent="Barrieres" unique_id=649887486 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.43, 0, 15)
+
+[node name="BarriereRobotDomestique" parent="Barrieres" unique_id=948246156 instance=ExtResource("25_barriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -18.43)
+
+[node name="BarriereExosquelette" parent="Barrieres" unique_id=547060760 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.43, 0, -15)
+
+[node name="BarriereRealiteVirtuelle" parent="Barrieres" unique_id=780968952 instance=ExtResource("25_barriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -18.43)
+
+[node name="BarriereConcertHolo" parent="Barrieres" unique_id=1025005567 instance=ExtResource("25_barriere")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.57, 0, -15)
+
+[node name="BarriereRoue" parent="Barrieres" unique_id=1704427962 instance=ExtResource("25_barriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -8.43)
+
+[node name="FinDeVisite" type="Area3D" parent="." unique_id=724297885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, 20.3)
+script = ExtResource("40_fin")
+
+[node name="Collision" type="CollisionShape3D" parent="FinDeVisite" unique_id=162421704]
+shape = SubResource("ShapeFin")
+
+[node name="TasChaussettes" parent="." unique_id=1796419251 instance=ExtResource("41_tas")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -19, 0, 19)
+script = ExtResource("42_produit")
+fiche = "res://json/chaussettes.json"
+
+[node name="FicheProduit" type="CanvasLayer" parent="." unique_id=592491201]
+script = ExtResource("43_fiche")
+
+[node name="NuitAuMusee" type="Node" parent="." unique_id=1013412720]
+script = ExtResource("44_nuit")
+
+[node name="MursFragiles" type="Node3D" parent="." unique_id=1893876372]
+
+[node name="MurFragile_CSGBox3D5" type="StaticBody3D" parent="MursFragiles" unique_id=1756738067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.5, 11.7)
+script = ExtResource("46_fragile")
+
+[node name="Mesh" type="MeshInstance3D" parent="MursFragiles/MurFragile_CSGBox3D5" unique_id=122758927]
+mesh = SubResource("MeshFragile_CSGBox3D5")
+surface_material_override/0 = SubResource("MatFissure")
+
+[node name="Collision" type="CollisionShape3D" parent="MursFragiles/MurFragile_CSGBox3D5" unique_id=568647150]
+shape = SubResource("ShapeFragile_CSGBox3D5")
+
+[node name="MurFragile_CSGBox3D8" type="StaticBody3D" parent="MursFragiles" unique_id=784785528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.5, -8.2)
+script = ExtResource("46_fragile")
+
+[node name="Mesh" type="MeshInstance3D" parent="MursFragiles/MurFragile_CSGBox3D8" unique_id=1986041482]
+mesh = SubResource("MeshFragile_CSGBox3D8")
+surface_material_override/0 = SubResource("MatFissure")
+
+[node name="Collision" type="CollisionShape3D" parent="MursFragiles/MurFragile_CSGBox3D8" unique_id=1072376900]
+shape = SubResource("ShapeFragile_CSGBox3D8")
+
+[node name="MurFragile_CSGBox3D9" type="StaticBody3D" parent="MursFragiles" unique_id=1750169969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 1.5, 0)
+script = ExtResource("46_fragile")
+
+[node name="Mesh" type="MeshInstance3D" parent="MursFragiles/MurFragile_CSGBox3D9" unique_id=130743856]
+mesh = SubResource("MeshFragile_CSGBox3D9")
+surface_material_override/0 = SubResource("MatFissure")
+
+[node name="Collision" type="CollisionShape3D" parent="MursFragiles/MurFragile_CSGBox3D9" unique_id=585646786]
+shape = SubResource("ShapeFragile_CSGBox3D9")
+
+[node name="MurFragile_CSGBox3D12" type="StaticBody3D" parent="MursFragiles" unique_id=156644017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.5, 8.2)
+script = ExtResource("46_fragile")
+
+[node name="Mesh" type="MeshInstance3D" parent="MursFragiles/MurFragile_CSGBox3D12" unique_id=586336992]
+mesh = SubResource("MeshFragile_CSGBox3D12")
+surface_material_override/0 = SubResource("MatFissure")
+
+[node name="Collision" type="CollisionShape3D" parent="MursFragiles/MurFragile_CSGBox3D12" unique_id=1067705310]
+shape = SubResource("ShapeFragile_CSGBox3D12")
+
+[node name="MurFragile_CSGBox3D10" type="StaticBody3D" parent="MursFragiles" unique_id=1084123059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -11.8)
+script = ExtResource("46_fragile")
+
+[node name="Mesh" type="MeshInstance3D" parent="MursFragiles/MurFragile_CSGBox3D10" unique_id=1503814144]
+mesh = SubResource("MeshFragile_CSGBox3D10")
+surface_material_override/0 = SubResource("MatFissure")
+
+[node name="Collision" type="CollisionShape3D" parent="MursFragiles/MurFragile_CSGBox3D10" unique_id=232691794]
+shape = SubResource("ShapeFragile_CSGBox3D10")
+
+[node name="Pistolet" type="Node" parent="." unique_id=327050470]
+script = ExtResource("45_pistolet")
+
+[node name="BarrieresVide" type="Node3D" parent="." unique_id=1952099019]
+
+[node name="BarriereVideEntree" type="StaticBody3D" parent="BarrieresVide" unique_id=992695476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3, 20.25)
+
+[node name="Collision" type="CollisionShape3D" parent="BarrieresVide/BarriereVideEntree" unique_id=382947329]
+shape = SubResource("ShapeBarriereVide")
+
+[node name="BarriereVideSortie" type="StaticBody3D" parent="BarrieresVide" unique_id=161098808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3, 20.6)
+
+[node name="Collision" type="CollisionShape3D" parent="BarrieresVide/BarriereVideSortie" unique_id=1424107815]
+shape = SubResource("ShapeBarriereVide")
+
+[node name="Sons" type="Node" parent="." unique_id=1426614145]
+script = ExtResource("48_sons")

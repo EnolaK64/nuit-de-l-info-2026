@@ -57,10 +57,26 @@ var _last_distance: float = -1.0
 var _last_temp: float = 23.0
 var _last_rad: float = 0.5
 
+# Capteurs avancés (construits en code sous Content)
+const AVANCE_ORDRE := ["zone", "batterie", "ventilateur", "humidite", "eclairement", "signal", "horloge", "compteurs", "marche"]
+const AVANCE_TITRES := {
+	"zone": "Zone", "batterie": "Batterie", "ventilateur": "Ventilateur",
+	"humidite": "Humidité ambiante", "eclairement": "Éclairement œuvre",
+	"signal": "Liaison radio", "horloge": "Dérive horloge",
+	"compteurs": "Scans / alertes", "marche": "En service",
+}
+var _avance_bouton: Button
+var _avance_boite: VBoxContainer
+var _avance_valeurs := {}
+var _batterie_barre: ProgressBar
+var _batterie_fill: StyleBoxFlat
+var _export_bouton: Button
+
 
 func _ready() -> void:
 	add_to_group("chrono_scan_hud")
 	_setup_styles()
+	_construire_capteurs_avances()
 
 	graph_panel.visible = false
 	alert_label.visible = false
@@ -200,6 +216,9 @@ func _setup_styles() -> void:
 
 func _on_toggle_pressed() -> void:
 	graph_panel.visible = not graph_panel.visible
+	# Panneau ouvert : souris libérée pour pouvoir cliquer sur les boutons.
+	# Panneau fermé : on reprend la souris pour regarder autour.
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if graph_panel.visible else Input.MOUSE_MODE_CAPTURED
 	_update_toggle_text(_last_has_target, _last_distance, _last_temp, _last_rad)
 
 
@@ -277,6 +296,7 @@ func _refresh_ui(has_target: bool, dist: float, temp: float, rad: float, current
 	alert_label.visible = is_alert
 	temp_graph.update_data(sensor.temp_history, is_alert)
 	rad_graph.update_data(sensor.radiation_history, is_alert)
+	_refresh_avance(is_alert)
 
 
 func _refresh_logs(entries: Array[String]) -> void:
@@ -291,8 +311,123 @@ func _refresh_logs(entries: Array[String]) -> void:
 
 
 func _update_toggle_text(has_target: bool, dist: float, temp: float, rad: float) -> void:
-	var arrow := "▴" if graph_panel.visible else "▾"
-	if has_target:
-		toggle_button.text = "%.1f m   %.1f °C   %.1f µT   %s" % [dist, temp, rad, arrow]
+	# Bouton compact : on active le ChronoScan, les mesures sont dans le panneau.
+	var alerte := sensor != null and sensor.state == ChronoScanSensor.State.ALERT
+	var fleche := "▾" if graph_panel.visible else "▸"
+	toggle_button.text = "%s ChronoScan (T)%s" % [fleche, "  ⚠" if alerte else ""]
+
+
+# ================================================================ capteurs avancés
+
+func _construire_capteurs_avances() -> void:
+	var content := alert_label.get_parent()
+	var rad_section := rad_title.get_parent().get_parent()
+	var idx := rad_section.get_index() + 1
+
+	_avance_bouton = Button.new()
+	_avance_bouton.flat = true
+	_avance_bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_avance_bouton.focus_mode = Control.FOCUS_NONE
+	_avance_bouton.add_theme_font_size_override("font_size", 11)
+	_avance_bouton.add_theme_color_override("font_color", MUTED)
+	_avance_bouton.add_theme_color_override("font_hover_color", INK)
+	_avance_bouton.pressed.connect(_on_avance_pressed)
+	content.add_child(_avance_bouton)
+	content.move_child(_avance_bouton, idx)
+
+	_avance_boite = VBoxContainer.new()
+	_avance_boite.add_theme_constant_override("separation", 4)
+	content.add_child(_avance_boite)
+	content.move_child(_avance_boite, idx + 1)
+
+	var grille := GridContainer.new()
+	grille.columns = 2
+	grille.add_theme_constant_override("h_separation", 12)
+	grille.add_theme_constant_override("v_separation", 2)
+	_avance_boite.add_child(grille)
+	for cle in AVANCE_ORDRE:
+		var t := Label.new()
+		t.text = AVANCE_TITRES[cle]
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		t.add_theme_font_size_override("font_size", 11)
+		t.add_theme_color_override("font_color", MUTED)
+		grille.add_child(t)
+		var v := Label.new()
+		v.text = "—"
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		v.add_theme_font_size_override("font_size", 12)
+		v.add_theme_color_override("font_color", INK)
+		grille.add_child(v)
+		_avance_valeurs[cle] = v
+
+	_batterie_barre = ProgressBar.new()
+	_batterie_barre.custom_minimum_size = Vector2(0, 6)
+	_batterie_barre.show_percentage = false
+	_batterie_barre.max_value = 100.0
+	var fond := StyleBoxFlat.new()
+	fond.bg_color = SURFACE
+	fond.set_corner_radius_all(1)
+	_batterie_fill = StyleBoxFlat.new()
+	_batterie_fill.bg_color = MUTED
+	_batterie_fill.set_corner_radius_all(1)
+	_batterie_barre.add_theme_stylebox_override("background", fond)
+	_batterie_barre.add_theme_stylebox_override("fill", _batterie_fill)
+	_avance_boite.add_child(_batterie_barre)
+
+	# Bouton d'export JSON à côté de « Simuler un dépassement »
+	_export_bouton = simulate_button.duplicate(0) as Button
+	_export_bouton.text = "Exporter les mesures (JSON)"
+	content.add_child(_export_bouton)
+	content.move_child(_export_bouton, simulate_button.get_index() + 1)
+	_export_bouton.pressed.connect(_on_export_pressed)
+
+	standards_note.text = "Seuils : 43 °C (IEC 60601-2-37) · 100 µT (ICNIRP) · 40–60 %HR · ≤ 200 lx (conservation)"
+	standards_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_maj_bouton_avance()
+
+
+func _on_avance_pressed() -> void:
+	_avance_boite.visible = not _avance_boite.visible
+	_maj_bouton_avance()
+
+
+func _maj_bouton_avance() -> void:
+	_avance_bouton.text = ("▾ " if _avance_boite.visible else "▸ ") + "Capteurs avancés"
+
+
+func _on_export_pressed() -> void:
+	var chemin := sensor.exporter_telemetrie()
+	if chemin != "":
+		print("ChronoScan-46 : télémétrie exportée → ", chemin)
+
+
+func _valeur(cle: String, texte: String, alerte: bool) -> void:
+	var l: Label = _avance_valeurs[cle]
+	l.text = texte
+	l.add_theme_color_override("font_color", ALERT_RED_BRIGHT if alerte else INK)
+
+
+func _refresh_avance(is_alert: bool) -> void:
+	if _avance_boite == null:
+		return
+	_valeur("zone", sensor.zone, false)
+	var bat := sensor.batterie
+	_valeur("batterie", "%d %%" % int(round(bat)), bat <= ChronoScanSensor.BATTERIE_FAIBLE)
+	_batterie_barre.value = bat
+	if bat <= ChronoScanSensor.BATTERIE_FAIBLE:
+		_batterie_fill.bg_color = ALERT_RED
 	else:
-		toggle_button.text = "%.1f °C   %.1f µT   %s" % [temp, rad, arrow]
+		_batterie_fill.bg_color = Color(0.78, 0.78, 0.78, 1.0) if bat >= 60.0 else MUTED
+	_valeur("ventilateur", "arrêt" if sensor.ventilateur <= 0.0 else "%d tr/min" % int(sensor.ventilateur), is_alert)
+	_valeur("humidite", "%.0f %%HR" % sensor.humidite, sensor.humidite < ChronoScanSensor.HUMIDITE_MIN or sensor.humidite > ChronoScanSensor.HUMIDITE_MAX)
+	if sensor.eclairement < 0.0:
+		_valeur("eclairement", "aucune œuvre visée", false)
+	else:
+		_valeur("eclairement", "%d lx" % int(sensor.eclairement), sensor.eclairement > ChronoScanSensor.LUX_MAX_OEUVRE)
+	_valeur("signal", "%d dBm · %s" % [int(sensor.signal_dbm), sensor.get_qualite_signal()], sensor.signal_dbm <= -78.0)
+	if sensor.derive_ms <= 0.0:
+		_valeur("horloge", "synchronisée", false)
+	else:
+		_valeur("horloge", "+%d ms" % int(sensor.derive_ms), sensor.derive_ms > 50.0)
+	_valeur("compteurs", "%d / %d" % [sensor.nb_scans, sensor.nb_alertes], false)
+	_valeur("marche", sensor.get_temps_marche_texte(), false)

@@ -49,6 +49,7 @@
 [ext_resource type="Texture2D" uid="uid://bc4g18ytaj6u8" path="res://tableaux/fissure.png" id="47_fissure"]
 
 [ext_resource type="Script" path="res://sons.gd" id="48_sons"]
+[ext_resource type="Script" path="res://pause.gd" id="49_pause"]
 
 [sub_resource type="StandardMaterial3D" id="MatParquet"]
 albedo_texture = ExtResource("26_parquet")
@@ -2222,3 +2223,6 @@ shape = SubResource("ShapeBarriereVide")
 
 [node name="Sons" type="Node" parent="." unique_id=1426614145]
 script = ExtResource("48_sons")
+
+[node name="Pause" type="Node" parent="." unique_id=1873402291]
+script = ExtResource("49_pause")
